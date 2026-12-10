@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INFORMASI PIDANA — Literasi Hukum Indonesia</title>
+<style>
+:root{--navy:#14243a;--navy2:#203954;--red:#b73542;--paper:#f7f6f2;--ink:#17202b;--muted:#687586;--line:#e1e5e9;--white:#fff;--gold:#d5b477}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff20}
+.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.04em}.brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:10px;background:var(--red);font-size:23px}.brand small{display:block;font-size:10px;color:#c7d2df;letter-spacing:.13em;font-weight:600}
+nav{display:flex;gap:24px;align-items:center;font-size:13px;color:#e3eaf1}nav a:hover{color:#fff}
+.nav-cta{padding:10px 15px;border:1px solid #ffffff55;border-radius:8px}
+.menu-btn{display:none;background:none;color:white;border:0;font-size:25px}
+.hero{background:linear-gradient(115deg,#14243a 0%,#203954 65%,#2a4057 100%);color:#fff;padding:70px 0 58px;position:relative;overflow:hidden}
+.hero-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:none}.hero.has-custom-video .hero-bg-video{display:block}.hero-video-overlay{position:absolute;inset:0;background:linear-gradient(115deg,#14243ae8,#203954a8);z-index:0;pointer-events:none}
+.hero:after{content:"§";position:absolute;right:6%;top:-110px;font-family:Georgia,serif;font-size:460px;line-height:1;color:#ffffff08;pointer-events:none}
+.eyebrow{color:#edc6ca;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative;z-index:1}
+h1{font-size:clamp(38px,5vw,64px);line-height:1.04;letter-spacing:-.045em;margin:16px 0 18px;max-width:650px}
+.hero p{color:#d7e0e9;max-width:570px;font-size:16px}
+.searchbox{margin-top:26px;background:#fff;padding:7px;display:flex;border-radius:12px;max-width:610px;box-shadow:0 14px 35px #0002}
+.searchbox input{border:0;outline:0;min-width:0;flex:1;padding:13px 12px;font-size:14px;color:var(--ink)}
+.btn{border:0;border-radius:8px;background:var(--red);color:white;padding:12px 17px;font-weight:750;cursor:pointer;font-size:13px}.btn:hover{filter:brightness(1.06)}
+.hero-note{font-size:11px!important;color:#b8c6d5!important;margin-top:12px}
+.hero-card{background:#ffffff0b;border:1px solid #ffffff22;border-radius:18px;padding:25px;backdrop-filter:blur(4px)}
+.hero-card-top{display:flex;align-items:center;justify-content:space-between;color:#dce5ed;font-size:12px;margin-bottom:20px}
+.live-dot{display:inline-block;width:7px;height:7px;background:#7ed5a2;border-radius:50%;margin-right:7px}
+.hero-card h3{font-family:Georgia,serif;font-size:25px;line-height:1.25;margin:8px 0 12px;font-weight:500}
+.hero-card p{font-size:13px;margin:0 0 19px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{font-size:11px;padding:7px 10px;border:1px solid #ffffff30;border-radius:100px;color:#e8eef4}
+.section{padding:58px 0}.section.white{background:#fff}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}
+.kicker{color:var(--red);font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:850}
+h2{font-size:clamp(27px,3vw,37px);letter-spacing:-.035em;line-height:1.15;margin:8px 0 0}
+.sub{color:var(--muted);font-size:14px;max-width:540px;margin:9px 0 0}
+.text-link{font-size:13px;font-weight:800;color:var(--red);white-space:nowrap}
+.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.category{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 14px;min-height:132px;transition:.2s}
+.category:hover{transform:translateY(-3px);border-color:#c7a0a4;box-shadow:0 8px 25px #14243a0b}
+.cat-icon{width:37px;height:37px;border-radius:10px;background:#f8e9ea;color:var(--red);display:grid;place-items:center;font-size:19px;margin-bottom:13px}
+.category strong{display:block;font-size:13px}.category span{display:block;font-size:11px;color:var(--muted);margin-top:5px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.panel.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel h3{margin:0 0 7px;font-size:21px;letter-spacing:-.02em}.panel p{font-size:13px;color:var(--muted);margin:0 0 18px}.panel.dark p{color:#c9d4df}
+.source-list{display:grid;gap:10px}.source{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.source-icon{width:36px;height:36px;background:#edf1f5;border-radius:9px;display:grid;place-items:center;color:var(--navy);font-size:17px;flex-shrink:0}
+.source strong{display:block;font-size:13px}.source small{display:block;color:var(--muted);font-size:11px}
+.source .out{margin-left:auto;color:var(--red);font-size:18px}
+.filter-row{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:9px;margin:19px 0 13px}
+select,input{font:inherit}.filter-row input,.filter-row select{width:100%;min-width:0;border:1px solid var(--line);background:#fff;border-radius:8px;padding:12px;font-size:12px;color:var(--ink)}
+.result-note{font-size:11px;color:var(--muted);margin:0 0 15px}.results{display:grid;gap:10px}
+.law-result{display:flex;gap:13px;align-items:flex-start;padding:15px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.law-file{background:#f8e9ea;color:var(--red);padding:10px;border-radius:9px;font-size:18px}
+.law-result h4{font-size:14px;margin:0 0 4px}.law-result p{font-size:11px;color:var(--muted);margin:0 0 8px}.law-actions{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;font-weight:800;color:var(--red)}
+.badge{display:inline-block;background:#e7f5ed;color:#267248;padding:3px 7px;border-radius:5px;font-size:10px;font-weight:800;margin-right:5px}
+.article-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
+.article{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.article-visual{height:155px;background:linear-gradient(135deg,#243a53,#62768a);display:flex;align-items:center;justify-content:center;color:#ffffffb8;font-family:Georgia,serif;font-size:54px}
+.article:first-child .article-visual{height:185px;background:linear-gradient(135deg,#772b37,#d2a6a0)}
+.article-body{padding:18px}.article-tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:850}.article h3{font-family:Georgia,serif;font-size:21px;line-height:1.25;margin:8px 0}.article p{font-size:12px;color:var(--muted);margin:0 0 14px}.byline{font-size:10px;color:#7d8793}
+.submit-band{background:#f0e7dc;border-radius:17px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.submit-band h2{font-family:Georgia,serif;font-weight:500}.submit-band p{font-size:13px;color:#6c6258;max-width:570px}
+footer{background:#101d2e;color:#eaf0f5;padding:38px 0 20px}.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}.footer-grid p,.footer-grid a{font-size:12px;color:#bac6d3}.footer-grid a{display:block;margin:8px 0}.footer-bottom{border-top:1px solid #ffffff22;margin-top:28px;padding-top:17px;color:#9eacbc;font-size:10px;display:flex;justify-content:space-between;gap:15px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14243a;color:#fff;padding:13px 18px;border-radius:10px;box-shadow:0 8px 30px #0003;display:none;z-index:30;font-size:12px;max-width:90%;text-align:center}
+
+/* Halaman khusus setiap bidang */
+body.detail-mode main>section:not(#bidangDetail){display:none!important}
+#bidangDetail{display:none;background:var(--paper);min-height:70vh;padding:42px 0 64px}
+body.detail-mode #bidangDetail{display:block}
+.detail-back{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--red);margin-bottom:22px}
+.detail-hero{background:linear-gradient(115deg,#14243a,#29445e);color:#fff;padding:32px;border-radius:18px;margin-bottom:24px}
+.detail-hero .eyebrow{color:#edc6ca}.detail-hero h1{font-size:clamp(30px,4vw,46px);margin:10px 0 12px}.detail-hero p{max-width:760px;color:#d7e0e9;margin:0}
+.detail-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}.detail-tabs a{font-size:12px;font-weight:800;background:#fff;border:1px solid var(--line);border-radius:100px;padding:9px 13px}.detail-tabs a:hover{border-color:var(--red);color:var(--red)}
+.detail-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}.detail-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}.detail-panel.full{grid-column:1/-1}.detail-panel h2{font-size:22px;margin:0 0 7px}.detail-intro{font-size:12px;color:var(--muted);margin:0 0 16px}.detail-list{display:grid;gap:10px}.detail-item{padding:13px;border:1px solid var(--line);border-radius:10px;background:#fff}.detail-item h3{font-size:14px;margin:0 0 5px}.detail-item p{font-size:12px;color:var(--muted);margin:0 0 8px}.detail-links{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;font-weight:800;color:var(--red)}.detail-empty{padding:18px;background:#f8f6f2;border:1px dashed #cdd2d8;border-radius:10px;color:#5f6976;font-size:13px}.detail-note{font-size:11px;color:var(--muted);margin-top:12px}.detail-chip{display:inline-block;background:#f8e9ea;color:var(--red);border-radius:5px;padding:4px 7px;font-size:10px;font-weight:800;margin-bottom:8px}
+@media(max-width:700px){.detail-columns{grid-template-columns:1fr}.detail-panel.full{grid-column:auto}.detail-hero{padding:24px}.detail-tabs{gap:6px}}
+
+@media(max-width:850px){nav{gap:12px}.category-grid{grid-template-columns:repeat(3,1fr)}.hero-grid{grid-template-columns:1fr}.hero-card{max-width:560px}.article-grid{grid-template-columns:1fr 1fr}.article:first-child{grid-column:span 2}.filter-row{grid-template-columns:1fr 1fr}.filter-row input:first-child{grid-column:span 2}.split{grid-template-columns:1fr}}
+@media(max-width:600px){.topbar{height:68px}.menu-btn{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--navy);padding:18px 4%;flex-direction:column;align-items:flex-start;border-top:1px solid #ffffff20}nav.open{display:flex}.hero{padding:49px 0}.hero-grid{gap:30px}.searchbox{flex-wrap:wrap}.searchbox input{flex-basis:100%}.searchbox .btn{width:100%}.section{padding:42px 0}.section-head{align-items:flex-start;flex-direction:column}.category-grid{grid-template-columns:repeat(2,1fr)}.article-grid{grid-template-columns:1fr}.article:first-child{grid-column:auto}.article-visual,.article:first-child .article-visual{height:145px}.filter-row{grid-template-columns:1fr}.filter-row input:first-child{grid-column:auto}.submit-band{align-items:flex-start;flex-direction:column;padding:25px}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column}.hero-card{padding:20px}}
+
+/* Arsip dokumen manual */
+.manual-grid{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:22px;align-items:start}
+.manual-form{display:grid;gap:12px}.manual-form label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--navy)}
+.manual-form input,.manual-form select,.manual-form textarea,.manual-toolbar input,.manual-toolbar select{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}
+.manual-form textarea{min-height:84px;resize:vertical}.manual-toolbar{display:grid;grid-template-columns:1fr 190px;gap:10px;margin-bottom:14px}
+.manual-actions{display:flex;gap:8px;flex-wrap:wrap}.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.manual-record{padding:15px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:10px}.manual-record:last-child{border-bottom:0}.manual-record h4{margin:5px 0 7px;font-size:16px}.manual-record p{margin:4px 0;color:var(--muted);font-size:13px;line-height:1.6}.manual-meta{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);font-weight:800}.manual-record a{font-size:13px;font-weight:700;color:var(--red)}.manual-record button{align-self:start;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;cursor:pointer}.manual-empty{padding:22px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:14px}.manual-disclaimer{font-size:12px;color:var(--muted);line-height:1.7;margin-top:12px}.manual-stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.manual-stats span{background:var(--paper);padding:7px 10px;border-radius:7px;font-size:12px;color:var(--navy)}
+@media(max-width:800px){.manual-grid{grid-template-columns:1fr}.manual-toolbar{grid-template-columns:1fr}}
+
+
+/* Editor visual lokal */
+.visual-edit-launch{position:fixed;right:20px;bottom:20px;z-index:60;border:0;border-radius:999px;background:#b73542;color:#fff;padding:13px 18px;font-weight:800;box-shadow:0 8px 28px #14243a35;cursor:pointer}
+.visual-edit-backdrop{display:none;position:fixed;inset:0;background:#0b1726a8;z-index:70;padding:18px;overflow:auto}.visual-edit-backdrop.open{display:block}
+.visual-edit-panel{width:min(760px,100%);margin:24px auto;background:#fff;border-radius:18px;box-shadow:0 20px 70px #0004;color:#17202b;overflow:hidden}
+.visual-edit-head{background:#14243a;color:#fff;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px}.visual-edit-head h2{font-size:20px;margin:0}.visual-edit-head p{font-size:12px;color:#c8d4df;margin:5px 0 0}.visual-edit-close{border:1px solid #ffffff55;color:#fff;background:transparent;border-radius:8px;padding:8px 11px;cursor:pointer}
+.visual-edit-body{padding:20px;display:grid;gap:15px}.visual-edit-group{border:1px solid #e1e5e9;border-radius:12px;padding:15px;display:grid;gap:10px}.visual-edit-group h3{margin:0;font-size:15px}.visual-edit-group p{margin:0;color:#687586;font-size:12px}.visual-edit-field{display:grid;gap:6px;font-size:12px;font-weight:700}.visual-edit-field input,.visual-edit-field select{width:100%;padding:9px;border:1px solid #dce1e6;border-radius:8px;background:#fff;font:inherit;font-weight:400}.visual-edit-preview{display:flex;align-items:center;gap:12px;min-height:48px}.visual-edit-preview img,.visual-edit-preview video{max-width:100%;width:260px;max-height:150px;object-fit:contain;border:1px solid #e1e5e9;border-radius:8px;padding:5px;background:#f7f6f2}.visual-edit-actions{display:flex;gap:8px;flex-wrap:wrap}.visual-edit-actions button{border:1px solid #dce1e6;background:#f7f8fa;color:#17202b;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:12px}.visual-edit-foot{padding:0 20px 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.visual-edit-foot button{border:0;border-radius:8px;padding:11px 14px;font-weight:800;cursor:pointer;background:#14243a;color:white}.visual-edit-foot button.secondary{background:#edf1f5;color:#17202b}.visual-edit-note{font-size:11px;color:#687586;line-height:1.6}
+.category-media{height:82px;border-radius:9px;background:#e9edf1 center/cover no-repeat;margin:-3px 0 12px}.hero.has-custom-image{background-position:center;background-size:cover;background-blend-mode:soft-light}.detail-hero.has-custom-image{background-position:center;background-size:cover}
+@media(max-width:600px){.visual-edit-launch{right:12px;bottom:12px;padding:11px 14px}.visual-edit-backdrop{padding:8px}.visual-edit-panel{margin:8px auto}.visual-edit-body{padding:13px}}
+
+</style>
+
+<style>
+.ip-text-editing{outline:2px dashed #d39b28!important;outline-offset:3px;cursor:text!important;background-color:#fff3c4!important;color:#182536!important;border-radius:3px;min-width:20px;min-height:1em}.ip-text-editing:focus{outline:2px solid #b73542!important;background:#fff!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="#beranda" aria-label="Informasi Pidana Beranda">
+      <span class="brand-mark">§</span><span>INFORMASI PIDANA<small>LITERASI HUKUM INDONESIA</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+    <nav id="nav">
+      <a href="#beranda">Beranda</a><a href="#bidang">Bidang Hukum</a><a href="#peraturan">Pusat Peraturan</a><a href="#arsip-manual">Arsip Dokumen</a><a href="#artikel">Artikel</a><a href="#kirim">Kirim Artikel</a><a class="nav-cta" href="admin.html">Panel Admin ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero" id="beranda">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">Ruang literasi hukum pidana</div>
+   <h1>Membaca Hukum.<br>Memahami Keadilan.</h1>
+   <p>Temukan artikel mahasiswa, jelajahi peraturan perundang-undangan, dan bangun pemahaman hukum berdasarkan sumber yang dapat ditelusuri.</p>
+   <form class="searchbox" id="heroSearch">
+    <input id="heroQuery" aria-label="Cari artikel atau peraturan" placeholder="Cari UU, nomor peraturan, atau topik pidana…">
+    <button class="btn" type="submit">Cari Sekarang →</button>
+   </form>
+   <p class="hero-note">Akses terbuka untuk mahasiswa dan masyarakat · Referensi hukum resmi</p>
+  </div>
+  <div class="hero-card">
+   <div class="hero-card-top"><span><i class="live-dot"></i>JELAJAHI PUSAT HUKUM</span><span>01 / 03</span></div>
+   <div class="eyebrow">Pusat Dokumentasi Hukum</div>
+   <h3>Satu pintu untuk menelusuri peraturan Indonesia.</h3>
+   <p>Mulai pencarian dari katalog kami dan lanjutkan ke sumber resmi untuk membaca dokumen, memeriksa metadata, serta menelusuri status peraturan.</p>
+   <div class="pills"><span class="pill">Undang-Undang</span><span class="pill">Peraturan Pemerintah</span><span class="pill">Perda</span><span class="pill">Peraturan lainnya</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="bidang">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">Jelajahi berdasarkan topik</div><h2>Bidang Hukum</h2><p class="sub">Sepuluh bidang utama INFORMASI PIDANA untuk mengelompokkan artikel, kajian, dan referensi hukum.</p></div></div>
+  <div class="category-grid fields-grid">
+   <a class="category" href="#bidang/teori-dan-asas-hukum-pidana" data-topic="teori dan asas hukum pidana"><div class="cat-icon">§</div><strong>Teori dan Asas Hukum Pidana</strong><span>Asas legalitas, kesalahan, pertanggungjawaban, dan teori pemidanaan.</span></a>
+   <a class="category" href="#bidang/hukum-pidana-materiil" data-topic="hukum pidana materiil"><div class="cat-icon">⚖</div><strong>Hukum Pidana Materiil</strong><span>Unsur tindak pidana, delik, alasan pembenar, dan alasan pemaaf.</span></a>
+   <a class="category" href="#bidang/hukum-acara-pidana" data-topic="hukum acara pidana"><div class="cat-icon">⌕</div><strong>Hukum Acara Pidana</strong><span>Penyelidikan, penyidikan, penuntutan, pembuktian, dan persidangan.</span></a>
+   <a class="category" href="#bidang/pemidanaan-dan-pemasyarakatan" data-topic="pemidanaan dan pemasyarakatan"><div class="cat-icon">▤</div><strong>Pemidanaan dan Pemasyarakatan</strong><span>Jenis pidana, pelaksanaan putusan, pembinaan, dan reintegrasi sosial.</span></a>
+   <a class="category" href="#bidang/tindak-pidana-khusus" data-topic="tindak pidana khusus"><div class="cat-icon">⚑</div><strong>Tindak Pidana Khusus</strong><span>Korupsi, pencucian uang, terorisme, narkotika, dan delik khusus lainnya.</span></a>
+   <a class="category" href="#bidang/pidana-lingkungan" data-topic="pidana lingkungan"><div class="cat-icon">♧</div><strong>Pidana Lingkungan</strong><span>Kejahatan lingkungan, pencemaran, kerusakan, dan pertanggungjawaban korporasi.</span></a>
+   <a class="category" href="#bidang/siber-dan-teknologi" data-topic="siber dan teknologi"><div class="cat-icon">⌘</div><strong>Siber dan Teknologi</strong><span>Kejahatan siber, bukti elektronik, privasi, dan teknologi digital.</span></a>
+   <a class="category" href="#bidang/pidana-anak" data-topic="pidana anak"><div class="cat-icon">♡</div><strong>Pidana Anak</strong><span>Sistem peradilan pidana anak, diversi, dan perlindungan hak anak.</span></a>
+   <a class="category" href="#bidang/kriminologi-dan-viktimologi" data-topic="kriminologi dan viktimologi"><div class="cat-icon">◎</div><strong>Kriminologi dan Viktimologi</strong><span>Kejahatan, pelaku, korban, sebab kejahatan, dan pencegahan.</span></a>
+   <a class="category" href="#bidang/ilmu-forensik-dan-kriminalistik" data-topic="ilmu forensik dan kriminalistik"><div class="cat-icon">⌕</div><strong>Ilmu Forensik dan Kriminalistik</strong><span>Identifikasi, pemeriksaan bukti, dan metode ilmiah investigasi.</span></a>
+  </div>
+ </div>
+</section>
+
+<section id="bidangDetail" aria-live="polite">
+ <div class="wrap" id="detailContent"></div>
+</section>
+
+<section class="section white" id="peraturan">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">Pusat Dokumentasi Hukum</div><h2>Temukan Dasar Hukumnya.</h2><p class="sub">Cari berdasarkan kata kunci, jenis dokumen, dan tahun. Hasil pencarian akan diteruskan ke sumber resmi terkait.</p></div><a class="text-link" href="#sumber">Lihat sumber resmi ↗</a></div>
+  <div class="panel">
+   <form id="lawSearch">
+    <div class="filter-row">
+     <input id="lawQuery" placeholder="Contoh: UU Nomor 1 Tahun 2023" aria-label="Kata kunci peraturan">
+     <select id="lawType" aria-label="Jenis peraturan">
+      <option value="">Semua jenis peraturan</option><option>Undang-Undang</option><option>Perppu</option><option>Peraturan Pemerintah</option><option>Peraturan Presiden</option><option>Peraturan Menteri</option><option>Peraturan Daerah</option><option>Peraturan lainnya</option>
+     </select>
+     <select id="lawYear" aria-label="Tahun peraturan">
+      <option value="">Semua tahun</option>
+     </select>
+     <button class="btn" type="submit">Cari Peraturan</button>
+    </div>
+   </form>
+   <p class="result-note" id="resultNote">Pencarian resmi membuka halaman sumber yang relevan. Website demo ini belum terhubung langsung ke API atau basis data pemerintah.</p>
+   <div class="results" id="lawResults">
+    <div class="law-result"><div class="law-file">▤</div><div><h4>Database Peraturan Perundang-undangan</h4><p>Portal resmi untuk menelusuri peraturan pusat dan daerah.</p><div class="law-actions"><a href="https://peraturan.go.id/" target="_blank" rel="noopener">Buka portal resmi ↗</a></div></div></div>
+    <div class="law-result"><div class="law-file">▤</div><div><h4>Jaringan Dokumentasi dan Informasi Hukum Nasional (JDIHN)</h4><p>Jaringan dokumentasi hukum nasional dari berbagai anggota JDIHN.</p><div class="law-actions"><a href="https://jdihn.go.id/" target="_blank" rel="noopener">Buka JDIHN ↗</a></div></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="sumber">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">Rujukan yang dapat ditelusuri</div><h2>Sumber Hukum Resmi</h2><p class="sub">Gunakan sumber primer untuk memeriksa teks, metadata, dan status peraturan. Tautan berikut menuju situs eksternal.</p></div></div>
+  <div class="split">
+   <div class="panel">
+    <h3>Peraturan Perundang-undangan</h3><p>Mulai pencarian peraturan dari pangkalan data pemerintah.</p>
+    <div class="source-list">
+     <a class="source" href="https://peraturan.go.id/" target="_blank" rel="noopener"><span class="source-icon">§</span><span><strong>peraturan.go.id</strong><small>Database Peraturan Perundang-undangan</small></span><span class="out">↗</span></a>
+     <a class="source" href="https://jdihn.go.id/" target="_blank" rel="noopener"><span class="source-icon">⌂</span><span><strong>jdihn.go.id</strong><small>Jaringan Dokumentasi dan Informasi Hukum Nasional</small></span><span class="out">↗</span></a>
+     <a class="source" href="https://jdih.setneg.go.id/" target="_blank" rel="noopener"><span class="source-icon">▤</span><span><strong>JDIH Sekretariat Negara</strong><small>Dokumentasi hukum Sekretariat Negara</small></span><span class="out">↗</span></a>
+    </div>
+   </div>
+   <div class="panel dark">
+    <h3>Putusan dan Referensi Peradilan</h3><p>Untuk analisis putusan, gunakan dokumen dari lembaga peradilan dan periksa konteks perkara secara cermat.</p>
+    <div class="source-list">
+     <a class="source" href="https://putusan3.mahkamahagung.go.id/" target="_blank" rel="noopener"><span class="source-icon">⚖</span><span><strong>Direktori Putusan Mahkamah Agung</strong><small>Penelusuran putusan pengadilan</small></span><span class="out">↗</span></a>
+     <a class="source" href="https://www.mkri.id/" target="_blank" rel="noopener"><span class="source-icon">⌂</span><span><strong>Mahkamah Konstitusi RI</strong><small>Putusan dan informasi konstitusional</small></span><span class="out">↗</span></a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+
+<section class="section" id="arsip-manual">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">Pengelolaan tanpa database</div><h2>Arsip Dokumen Manual</h2><p class="sub">Catat metadata artikel, peraturan, putusan, dan referensi. Data disimpan pada browser/perangkat ini; ekspor cadangan JSON secara berkala.</p></div></div>
+  <div class="manual-grid">
+   <div class="panel">
+    <h3>Tambah dokumen ke katalog</h3>
+    <form class="manual-form" id="manualDocForm">
+     <label>Judul dokumen *<input id="docTitle" required maxlength="180" placeholder="Contoh: UU Nomor ... tentang ..."></label>
+     <label>Jenis dokumen *<select id="docType" required><option value="Peraturan">Peraturan</option><option value="Putusan">Putusan pengadilan</option><option value="Referensi ilmiah">Referensi ilmiah</option><option value="Artikel mahasiswa">Artikel mahasiswa</option><option value="Dokumen pendukung">Dokumen pendukung</option></select></label>
+     <label>Bidang hukum *<select id="docField" required><option value="Umum">Umum / lintas bidang</option><option>Teori dan asas hukum pidana</option><option>Hukum pidana materiil</option><option>Hukum acara pidana</option><option>Pemidanaan dan pemasyarakatan</option><option>Tindak pidana khusus</option><option>Pidana lingkungan</option><option>Siber dan teknologi</option><option>Pidana anak</option><option>Kriminologi dan viktimologi</option><option>Ilmu forensik dan kriminalistik</option></select></label>
+     <label>Nomor / tahun / identitas dokumen<input id="docIdentifier" maxlength="100" placeholder="Nomor, tahun, penulis, atau identitas"></label>
+     <label>Tautan dokumen atau lokasi file<input id="docUrl" type="text" maxlength="500" placeholder="https://... atau nama file dalam folder dokumen"></label>
+     <label>Catatan verifikasi<textarea id="docNotes" maxlength="800" placeholder="Sumber asal, status verifikasi, edisi, halaman, atau catatan redaksi"></textarea></label>
+     <button class="btn" type="submit">Simpan ke katalog lokal</button>
+    </form>
+    <p class="manual-disclaimer">Jangan mengunggah dokumen rahasia atau data pribadi yang tidak diperlukan. Formulir ini tidak mengirim file ke internet dan tidak mengunggah PDF; ia menyimpan catatan katalog di browser.</p>
+   </div>
+   <div class="panel">
+    <h3>Katalog dokumen</h3>
+    <div class="manual-stats"><span id="docCount">0 dokumen tercatat</span><span>Mode: manual/lokal</span></div>
+    <div class="manual-toolbar"><input id="docSearch" placeholder="Cari judul, nomor, catatan…" aria-label="Cari katalog dokumen"><select id="docFilter" aria-label="Filter jenis dokumen"><option value="">Semua jenis</option><option>Peraturan</option><option>Putusan</option><option>Referensi ilmiah</option><option>Artikel mahasiswa</option><option>Dokumen pendukung</option></select></div>
+    <div class="manual-actions" style="margin-bottom:14px"><button class="btn secondary" type="button" id="exportDocs">Ekspor cadangan JSON</button><label class="btn secondary" for="importDocs" style="cursor:pointer">Impor cadangan JSON</label><input id="importDocs" type="file" accept="application/json,.json" hidden></div>
+    <div id="manualDocList"><div class="manual-empty">Belum ada dokumen dalam katalog lokal. Tambahkan dokumen menggunakan formulir di sebelah kiri.</div></div>
+    <p class="manual-disclaimer">Data katalog tersimpan hanya di browser yang digunakan. Data tidak otomatis dibagikan ke pengunjung lain atau tersinkronisasi antarperangkat. Untuk publikasi online, editor perlu memperbarui daftar dokumen pada file website dan mengunggah versi terbaru.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section white" id="artikel">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">Dari ruang akademik</div><h2>Artikel & Gagasan Mahasiswa</h2><p class="sub">Contoh tata letak artikel. Konten di bawah adalah contoh konseptual, bukan artikel terverifikasi.</p></div><a class="text-link" href="#kirim">Kontribusi tulisan ↗</a></div>
+  <div class="article-grid">
+   <article class="article"><div class="article-visual">§</div><div class="article-body"><div class="article-tag">Analisis Hukum Pidana</div><h3>Menguji Batas Pemidanaan dalam Negara Hukum</h3><p>Bagaimana prinsip legalitas, proporsionalitas, dan perlindungan hak membentuk kebijakan pemidanaan?</p><div class="byline">CONTOH ARTIKEL · 6 MENIT MEMBACA</div></div></article>
+   <article class="article"><div class="article-visual">¶</div><div class="article-body"><div class="article-tag">Peraturan & Kebijakan</div><h3>Membaca Perubahan Hukum melalui Sumber Primer</h3><p>Panduan awal untuk memeriksa status peraturan dan menelusuri hubungan antarproduk hukum.</p><div class="byline">CONTOH ARTIKEL · 4 MENIT MEMBACA</div></div></article>
+   <article class="article"><div class="article-visual">⚖</div><div class="article-body"><div class="article-tag">Literasi Hukum</div><h3>Menulis Opini Hukum yang Bertanggung Jawab</h3><p>Membedakan fakta, dugaan, analisis, dan pendapat dalam tulisan hukum yang mudah dipahami.</p><div class="byline">CONTOH ARTIKEL · 5 MENIT MEMBACA</div></div></article>
+  </div>
+ </div>
+
+   <div id="publishedArticles" style="margin-top:24px"></div>
+  </section>
+
+<section class="section" id="kirim"><div class="wrap"><div class="section-head"><div><div class="kicker">Kontributor mahasiswa</div><h2>Kirim Artikel ke Redaksi</h2><p class="sub">Isi identitas dan unggah naskah PDF, DOC, atau DOCX (maksimal 15 MB).</p></div></div><div class="panel"><form id="publicSubmissionForm" class="manual-form"><label>Nama penulis *<input id="submissionAuthor" required maxlength="120"></label><label>Email aktif *<input id="submissionEmail" type="email" required maxlength="160"></label><label>NIM / institusi<input id="submissionIdentity" maxlength="120"></label><label>Judul artikel *<input id="submissionTitle" required maxlength="220"></label><label>Bidang hukum *<select id="submissionField" required><option value="">Pilih bidang hukum</option><option>Teori dan asas hukum pidana</option><option>Hukum pidana materiil</option><option>Hukum acara pidana</option><option>Pemidanaan dan pemasyarakatan</option><option>Tindak pidana khusus</option><option>Pidana lingkungan</option><option>Siber dan teknologi</option><option>Pidana anak</option><option>Kriminologi dan viktimologi</option><option>Ilmu forensik dan kriminalistik</option></select></label><label>Abstrak / ringkasan *<textarea id="submissionAbstract" required maxlength="1800"></textarea></label><label>Unggah naskah *<input id="submissionFile" type="file" accept=".pdf,.doc,.docx" required></label><label style="display:flex;grid-template-columns:auto 1fr;align-items:start;gap:9px;font-weight:500"><input id="submissionConsent" type="checkbox" required style="width:auto">Saya menyatakan data dan naskah yang dikirim benar.</label><button class="btn" type="submit">Kirim ke Redaksi ↗</button><p class="manual-disclaimer" id="submissionNotice">Naskah dikirim ke server INFORMASI PIDANA dan diterima oleh antrean Redaksi.</p></form></div></div></section>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="footer-grid">
+   <div><a class="brand" href="#beranda"><span class="brand-mark">§</span><span>INFORMASI PIDANA<small>LITERASI HUKUM INDONESIA</small></span></a><p>Media literasi hukum dan pintu akses menuju sumber dokumentasi hukum Indonesia.</p></div>
+   <div><strong>Jelajahi</strong><a href="#artikel">Artikel Mahasiswa</a><a href="#peraturan">Pusat Peraturan</a><a href="#sumber">Sumber Resmi</a></div>
+   <div><strong>Transparansi</strong><a href="#kirim">Pedoman Kontributor</a><a href="#sumber">Sumber dan Verifikasi</a><a href="mailto:redaksi@informasipidana.id">Kontak Redaksi</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 INFORMASI PIDANA · Prototipe website</span><span>Dokumen hukum harus diverifikasi melalui sumber resmi.</span></div>
+ </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const toastEl=document.getElementById('toast');
+function toast(msg){toastEl.textContent=msg;toastEl.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toastEl.style.display='none',4200)}
+const nav=document.getElementById('nav');
+document.getElementById('menuBtn').addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const yearSelect=document.getElementById('lawYear');
+for(let y=new Date().getFullYear();y>=1945;y--){let o=document.createElement('option');o.value=y;o.textContent=y;yearSelect.appendChild(o)}
+function officialSearch(q,type,year){
+ const clean=q.trim();
+ const query=[clean,type,year].filter(Boolean).join(' ');
+ // Prefer the official regulation database; do not fabricate a direct document URL.
+ const url='https://peraturan.go.id/id/search?query='+encodeURIComponent(query);
+ window.open(url,'_blank','noopener');
+ document.getElementById('resultNote').textContent='Pencarian diteruskan ke peraturan.go.id dengan kata kunci: '+(query||'semua peraturan')+'. Periksa kembali hasil dan status pada sumber resmi.';
+ toast('Membuka pencarian pada portal peraturan resmi.');
+}
+document.getElementById('lawSearch').addEventListener('submit',e=>{e.preventDefault();officialSearch(document.getElementById('lawQuery').value,document.getElementById('lawType').value,document.getElementById('lawYear').value)});
+document.getElementById('heroSearch').addEventListener('submit',e=>{e.preventDefault();let q=document.getElementById('heroQuery').value.trim();if(!q){document.getElementById('peraturan').scrollIntoView();document.getElementById('lawQuery').focus();return}document.getElementById('lawQuery').value=q;document.getElementById('peraturan').scrollIntoView();officialSearch(q,'','')});
+document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{const topic=a.dataset.topic;document.getElementById('lawQuery').value=topic;setTimeout(()=>{if(topic)officialSearch(topic,'','')},300)}));
+
+const fieldData = {
+ 'teori-dan-asas-hukum-pidana': {
+  title:'Teori dan Asas Hukum Pidana', icon:'§', desc:'Ruang kajian mengenai dasar legitimasi pemidanaan, asas legalitas, kesalahan, pertanggungjawaban pidana, dan perkembangan teori hukum pidana.',
+  laws:[['Undang-Undang Nomor 1 Tahun 2023 tentang Kitab Undang-Undang Hukum Pidana','Rujukan utama mengenai asas dan ketentuan umum hukum pidana; periksa perubahan dan penyesuaian pidana terbaru.'],['Undang-Undang Nomor 1 Tahun 2026 tentang Penyesuaian Pidana','Peraturan penyesuaian pidana yang perlu dibaca bersama KUHP Nasional.'],['Undang-Undang Dasar Negara Republik Indonesia Tahun 1945','Landasan konstitusional, termasuk prinsip negara hukum dan jaminan hak.']],
+  cases:['Putusan tentang asas legalitas dan penerapan hukum yang lebih menguntungkan terdakwa','Putusan tentang kesalahan, kemampuan bertanggung jawab, dan alasan penghapus pidana'],
+  refs:[['Moeljatno','Asas-Asas Hukum Pidana','Rujukan dasar tentang asas dan konstruksi pertanggungjawaban pidana.'],['Sudarto','Hukum dan Hukum Pidana','Pembahasan dasar tentang kebijakan dan sistem hukum pidana.'],['Barda Nawawi Arief','Bunga Rampai Kebijakan Hukum Pidana','Kajian kebijakan kriminal dan pembaruan hukum pidana.']],
+  ideas:['Asas legalitas setelah berlakunya KUHP Nasional','Batas pertanggungjawaban pidana dalam negara hukum','Hubungan kesalahan dan proporsionalitas pemidanaan']
+ },
+ 'hukum-pidana-materiil': {
+  title:'Hukum Pidana Materiil', icon:'⚖', desc:'Kajian mengenai rumusan tindak pidana, unsur delik, percobaan, penyertaan, perbarengan, alasan pembenar, alasan pemaaf, dan pertanggungjawaban pelaku.',
+  laws:[['Undang-Undang Nomor 1 Tahun 2023 tentang Kitab Undang-Undang Hukum Pidana','Kerangka umum tindak pidana dan pertanggungjawaban pidana.'],['Undang-Undang Nomor 1 Tahun 2026 tentang Penyesuaian Pidana','Perlu diperiksa untuk memahami penyesuaian ketentuan pidana.'],['Undang-undang sektoral yang memuat tindak pidana','Gunakan basis data resmi untuk mencari ketentuan khusus dan perubahan terakhir.']],
+  cases:['Putusan mengenai pemenuhan unsur-unsur delik','Putusan mengenai penyertaan, percobaan, atau alasan penghapus pidana'],
+  refs:[['Moeljatno','Asas-Asas Hukum Pidana','Dasar untuk membaca unsur tindak pidana dan asas pertanggungjawaban.'],['P.A.F. Lamintang','Dasar-Dasar Hukum Pidana Indonesia','Rujukan doktrinal tentang unsur delik dan pertanggungjawaban pidana.'],['Andi Hamzah','Asas-Asas Hukum Pidana','Pembahasan prinsip-prinsip umum hukum pidana.']],
+  ideas:['Cara menguji unsur tindak pidana dalam putusan pengadilan','Penerapan alasan pembenar dan pemaaf','Pertanggungjawaban pidana dalam tindak pidana yang dilakukan bersama-sama']
+ },
+ 'hukum-acara-pidana': {
+  title:'Hukum Acara Pidana', icon:'⌕', desc:'Ruang belajar proses penegakan hukum pidana, mulai dari penyelidikan dan penyidikan, penuntutan, pembuktian, persidangan, upaya hukum, hingga pelaksanaan putusan.',
+  laws:[['Undang-Undang Nomor 20 Tahun 2025 tentang Kitab Undang-Undang Hukum Acara Pidana','KUHAP baru; pastikan membaca naskah resmi, ketentuan peralihan, dan tanggal berlakunya.'],['Undang-Undang Nomor 8 Tahun 1981 tentang Hukum Acara Pidana','KUHAP lama; periksa ketentuan pencabutan, peralihan, dan relevansinya terhadap perkara tertentu.'],['Undang-Undang Nomor 48 Tahun 2009 tentang Kekuasaan Kehakiman','Kerangka penyelenggaraan kekuasaan kehakiman.']],
+  cases:['Putusan mengenai keabsahan tindakan upaya paksa dan perlindungan hak tersangka','Putusan mengenai alat bukti, pembuktian, dan hak atas peradilan yang adil'],
+  refs:[['Andi Hamzah','Hukum Acara Pidana Indonesia','Rujukan pengantar untuk sistem dan proses acara pidana; cocokkan edisi yang digunakan.'],['M. Yahya Harahap','Pembahasan Permasalahan dan Penerapan KUHAP: Penyidikan dan Penuntutan','Pembahasan praktik penyidikan dan penuntutan; cek relevansi edisi terhadap KUHAP terbaru.'],['M. Yahya Harahap','Pembahasan Permasalahan dan Penerapan KUHAP: Pemeriksaan Sidang Pengadilan, Banding, Kasasi, dan Peninjauan Kembali','Rujukan klasik untuk tahapan pemeriksaan dan upaya hukum; perlu pembacaan kritis terhadap perubahan hukum terbaru.']],
+  ideas:['Perlindungan hak tersangka dalam KUHAP baru','Standar pembuktian dan pemeriksaan alat bukti elektronik','Kontrol yudisial atas tindakan paksa dalam proses pidana']
+ },
+ 'pemidanaan-dan-pemasyarakatan': {
+  title:'Pemidanaan dan Pemasyarakatan', icon:'▤', desc:'Kajian tujuan dan jenis pidana, individualisasi pemidanaan, pelaksanaan putusan, pembinaan narapidana, serta reintegrasi sosial.',
+  laws:[['Undang-Undang Nomor 1 Tahun 2023 tentang Kitab Undang-Undang Hukum Pidana','Memuat sistem pidana dan tindakan dalam KUHP Nasional.'],['Undang-Undang Nomor 22 Tahun 2022 tentang Pemasyarakatan','Kerangka penyelenggaraan fungsi pemasyarakatan dan pemenuhan hak warga binaan.'],['Undang-Undang Nomor 1 Tahun 2026 tentang Penyesuaian Pidana','Baca bersama ketentuan KUHP Nasional dan ketentuan pidana sektoral yang relevan.']],
+  cases:['Putusan mengenai pertimbangan hakim dalam menjatuhkan pidana','Putusan terkait hak warga binaan dan pelaksanaan pidana'],
+  refs:[['Muladi dan Barda Nawawi Arief','Teori-Teori dan Kebijakan Pidana','Rujukan teori pemidanaan dan kebijakan pidana.'],['Barda Nawawi Arief','Bunga Rampai Kebijakan Hukum Pidana','Pembahasan kebijakan kriminal dan pembaruan sistem pidana.'],['Sholehuddin','Sistem Sanksi dalam Hukum Pidana: Ide Dasar Double Track System dan Implementasinya','Kajian mengenai desain sanksi pidana dan tindakan.']],
+  ideas:['Orientasi pemidanaan dalam KUHP Nasional','Pidana penjara dan alternatif pemidanaan','Reintegrasi sosial dan pemenuhan hak warga binaan']
+ },
+ 'tindak-pidana-khusus': {
+  title:'Tindak Pidana Khusus', icon:'⚑', desc:'Pusat kajian tindak pidana yang diatur dalam undang-undang khusus, termasuk korupsi, pencucian uang, terorisme, narkotika, dan tindak pidana ekonomi.',
+  laws:[['Undang-Undang Nomor 31 Tahun 1999 jo. Undang-Undang Nomor 20 Tahun 2001 tentang Pemberantasan Tindak Pidana Korupsi','Rujukan pokok pemberantasan korupsi; periksa perkembangan dan penyesuaian pidana terbaru.'],['Undang-Undang Nomor 8 Tahun 2010 tentang Pencegahan dan Pemberantasan Tindak Pidana Pencucian Uang','Kerangka tindak pidana pencucian uang dan penelusuran hasil kejahatan.'],['Undang-Undang Nomor 5 Tahun 2018 tentang Perubahan atas UU Pemberantasan Tindak Pidana Terorisme','Perubahan penting atas kerangka hukum pemberantasan terorisme.'],['Undang-Undang Nomor 35 Tahun 2009 tentang Narkotika','Ketentuan pidana dan pengaturan narkotika; periksa perubahan/status terkini.']],
+  cases:['Putusan perkara korupsi terkait pembuktian, kerugian negara, dan pertanggungjawaban korporasi','Putusan perkara pencucian uang atau terorisme terkait pembuktian dan hak asasi manusia'],
+  refs:[['Andi Hamzah','Pemberantasan Korupsi melalui Hukum Pidana Nasional dan Internasional','Rujukan untuk memahami kerangka hukum korupsi; periksa edisi dan detail bibliografis.'],['Yunus Husein','Bunga Rampai Anti Pencucian Uang','Pembahasan rezim anti-pencucian uang dan pendekatan berbasis risiko.'],['M. Cherif Bassiouni','International Criminal Law','Perspektif komparatif/internasional; gunakan edisi yang tersedia dan relevan.']],
+  ideas:['Pertanggungjawaban korporasi dalam tindak pidana khusus','Pencegahan terorisme dan batas kriminalisasi preventif','Pembuktian tindak pidana pencucian uang']
+ },
+ 'pidana-lingkungan': {
+  title:'Pidana Lingkungan', icon:'♧', desc:'Kajian penegakan hukum pidana terhadap pencemaran dan kerusakan lingkungan, kejahatan sumber daya alam, serta pertanggungjawaban individu dan korporasi.',
+  laws:[['Undang-Undang Nomor 32 Tahun 2009 tentang Perlindungan dan Pengelolaan Lingkungan Hidup','Kerangka pokok perlindungan lingkungan; periksa perubahan dan ketentuan terkait setelah perubahan regulasi.'],['Undang-Undang Nomor 41 Tahun 1999 tentang Kehutanan','Rujukan untuk perkara pidana kehutanan; periksa perubahan dan hubungan dengan aturan sektoral.'],['Undang-Undang Nomor 18 Tahun 2013 tentang Pencegahan dan Pemberantasan Perusakan Hutan','Ketentuan terkait pencegahan dan penindakan perusakan hutan.']],
+  cases:['Putusan mengenai pembuktian pencemaran atau kerusakan lingkungan','Putusan mengenai pertanggungjawaban pidana korporasi dan pemulihan lingkungan'],
+  refs:[['Takdir Rahmadi','Hukum Lingkungan di Indonesia','Rujukan umum mengenai prinsip dan sistem hukum lingkungan Indonesia.'],['Siti Sundari Rangkuti','Hukum Lingkungan dan Kebijaksanaan Lingkungan Nasional','Kajian hukum dan kebijakan lingkungan nasional.'],['Faure, Michael (ed.)','Environmental Law and Economics','Perspektif komparatif mengenai penegakan dan desain kebijakan lingkungan.']],
+  ideas:['Pertanggungjawaban pidana korporasi atas kerusakan lingkungan','Pembuktian ilmiah dalam perkara pencemaran','Pemulihan lingkungan sebagai bagian dari penegakan hukum']
+ },
+ 'siber-dan-teknologi': {
+  title:'Siber dan Teknologi', icon:'⌘', desc:'Ruang kajian tindak pidana berbasis teknologi, bukti elektronik, pelindungan data pribadi, kejahatan siber, dan tantangan hukum dari perkembangan teknologi.',
+  laws:[['Undang-Undang Nomor 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik beserta perubahannya','Baca naskah konsolidasi dan seluruh perubahan, termasuk UU Nomor 1 Tahun 2024.'],['Undang-Undang Nomor 1 Tahun 2024 tentang Perubahan Kedua atas UU ITE','Perubahan penting atas kerangka hukum informasi dan transaksi elektronik.'],['Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi','Kerangka pelindungan data pribadi dan kewajiban pihak terkait.']],
+  cases:['Putusan mengenai bukti elektronik, keaslian, dan rantai penguasaan bukti','Putusan mengenai penerapan pasal UU ITE dan batas kebebasan berekspresi'],
+  refs:[['Orin S. Kerr','Computer Crime Law','Rujukan akademik komparatif untuk hukum kejahatan komputer; gunakan edisi yang tersedia.'],['Susan W. Brenner','Cybercrime: Criminal Threats from Cyberspace','Kajian ancaman pidana di ruang siber dan respons hukum.'],['Jonathan Clough','Principles of Cybercrime','Pengantar prinsip hukum kejahatan siber dalam perspektif komparatif.']],
+  ideas:['Standar autentikasi dan pembuktian bukti elektronik','Batas kriminalisasi ekspresi di ruang digital','Pelindungan data pribadi dalam penyidikan tindak pidana']
+ },
+ 'pidana-anak': {
+  title:'Pidana Anak', icon:'♡', desc:'Kajian sistem peradilan pidana anak dengan penekanan pada kepentingan terbaik bagi anak, diversi, keadilan restoratif, perlindungan korban, dan reintegrasi.',
+  laws:[['Undang-Undang Nomor 11 Tahun 2012 tentang Sistem Peradilan Pidana Anak','Kerangka khusus proses pidana bagi anak yang berkonflik dengan hukum.'],['Undang-Undang Nomor 35 Tahun 2014 tentang Perubahan atas UU Perlindungan Anak','Baca bersama perubahan dan aturan perlindungan anak yang berlaku.'],['Undang-Undang Nomor 17 Tahun 2016 tentang Penetapan Perppu Perlindungan Anak','Perubahan penting dalam rezim perlindungan anak; periksa hubungan dengan aturan berikutnya.']],
+  cases:['Putusan mengenai diversi dan penerapan keadilan restoratif','Putusan terkait perlindungan identitas, hak anak, dan pidana sebagai upaya terakhir'],
+  refs:[['Marlina','Peradilan Pidana Anak di Indonesia: Pengembangan Konsep Diversi dan Restorative Justice','Rujukan mengenai diversi dan keadilan restoratif dalam perkara anak.'],['Wagiati Soetodjo','Hukum Pidana Anak','Pengantar hukum pidana anak dan perlindungan hukum.'],['United Nations','Convention on the Rights of the Child','Instrumen internasional utama tentang hak anak; baca bersama aturan ratifikasi Indonesia.']],
+  ideas:['Diversi sebagai perlindungan anak yang berkonflik dengan hukum','Pidana penjara sebagai upaya terakhir bagi anak','Perlindungan anak korban dan saksi dalam proses pidana']
+ },
+ 'kriminologi-dan-viktimologi': {
+  title:'Kriminologi dan Viktimologi', icon:'◎', desc:'Kajian tentang pola dan penyebab kejahatan, perilaku pelaku, pengalaman korban, pencegahan kejahatan, serta hubungan masyarakat dengan sistem peradilan pidana.',
+  laws:[['Undang-Undang Nomor 31 Tahun 2014 tentang Perubahan atas UU Perlindungan Saksi dan Korban','Kerangka perlindungan saksi dan korban; periksa ketentuan dan perubahan terbaru.'],['Undang-Undang Nomor 13 Tahun 2006 tentang Perlindungan Saksi dan Korban','Dasar awal rezim perlindungan saksi dan korban, dibaca bersama perubahannya.'],['Undang-Undang Nomor 12 Tahun 2022 tentang Tindak Pidana Kekerasan Seksual','Memuat pendekatan penanganan, perlindungan, dan pemulihan korban dalam konteks kekerasan seksual.']],
+  cases:['Putusan mengenai hak korban atas perlindungan dan pemulihan','Putusan yang menunjukkan pola penalaran hakim terkait konteks sosial dan risiko viktimisasi'],
+  refs:[['Edwin H. Sutherland, Donald R. Cressey, dan David F. Luckenbill','Principles of Criminology','Rujukan klasik teori dan pendekatan kriminologi.'],['Larry J. Siegel','Criminology: Theories, Patterns, and Typologies','Pengantar teori, pola, dan tipologi kejahatan.'],['Andrew Karmen','Crime Victims: An Introduction to Victimology','Rujukan utama untuk studi korban dan viktimologi.']],
+  ideas:['Faktor sosial dalam pencegahan kejahatan berulang','Hambatan korban dalam mengakses keadilan','Penerapan pendekatan berpusat pada korban dalam proses pidana']
+ },
+ 'ilmu-forensik-dan-kriminalistik': {
+  title:'Ilmu Forensik dan Kriminalistik', icon:'⌕', desc:'Bidang yang membahas metode ilmiah untuk pemeriksaan tempat kejadian perkara, identifikasi, pemeriksaan barang bukti, dokumentasi, dan penyajian temuan forensik di pengadilan.',
+  laws:[['Undang-Undang Nomor 20 Tahun 2025 tentang Kitab Undang-Undang Hukum Acara Pidana','Periksa ketentuan terbaru mengenai alat bukti, ahli, dan prosedur pembuktian.'],['Undang-Undang Nomor 1 Tahun 2023 tentang Kitab Undang-Undang Hukum Pidana','Konteks hukum materiil yang berhubungan dengan tindak pidana yang diperiksa.'],['Peraturan teknis dan standar laboratorium forensik yang relevan','Gunakan dokumen resmi lembaga terkait dan pastikan versi serta statusnya.']],
+  cases:['Putusan yang menilai keterangan ahli dan hasil pemeriksaan forensik','Putusan terkait keutuhan barang bukti dan rantai penguasaan (chain of custody)'],
+  refs:[['Richard Saferstein','Criminalistics: An Introduction to Forensic Science','Buku pengantar metode dan prinsip ilmu forensik; cek edisi yang digunakan.'],['Stuart H. James dan Jon J. Nordby (eds.)','Forensic Science: An Introduction to Scientific and Investigative Techniques','Rujukan lintas disiplin untuk metode investigasi ilmiah.'],['National Research Council','Strengthening Forensic Science in the United States: A Path Forward','Laporan penting mengenai validitas ilmiah dan tata kelola bukti forensik.']],
+  ideas:['Rantai penguasaan barang bukti dan integritas pembuktian','Batas penggunaan keterangan ahli forensik dalam putusan pidana','Standar ilmiah dan risiko salah identifikasi']
+ }
+};
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function lawUrl(){return 'https://peraturan.go.id/'}
+function decisionsUrl(){return 'https://putusan3.mahkamahagung.go.id/'}
+function scholarUrl(q){return 'https://scholar.google.com/scholar?q='+encodeURIComponent(q)}
+function renderList(items,kind,slug){
+ if(kind==='law') return items.map(x=>`<article class="detail-item"><h3>${escapeHTML(x[0])}</h3><p>${escapeHTML(x[1])}</p><div class="detail-links"><a href="${lawUrl()}" target="_blank" rel="noopener">Cari di peraturan.go.id ↗</a><a href="https://jdihn.go.id/" target="_blank" rel="noopener">Telusuri JDIHN ↗</a></div></article>`).join('');
+ if(kind==='case') return items.map(x=>`<article class="detail-item"><h3>${escapeHTML(x)}</h3><p>Ini merupakan topik penelusuran putusan, bukan nomor atau sitasi putusan tertentu. Cocokkan fakta, nomor perkara, amar, dan pertimbangan hakim dari dokumen resmi.</p><div class="detail-links"><a href="${decisionsUrl()}" target="_blank" rel="noopener">Cari di Direktori Putusan MA ↗</a><a href="https://www.mkri.id/" target="_blank" rel="noopener">Telusuri Putusan MK ↗</a></div></article>`).join('');
+ if(kind==='ref') return items.map(x=>`<article class="detail-item"><h3>${escapeHTML(x[0])}</h3><p><em>${escapeHTML(x[1])}</em></p><p>${escapeHTML(x[2])}</p><div class="detail-links"><a href="${scholarUrl(x[0]+' '+x[1])}" target="_blank" rel="noopener">Cari publikasi/katalog ↗</a></div></article>`).join('');
+ return items.map(x=>`<article class="detail-item"><span class="detail-chip">IDE TOPIK · BUKAN ARTIKEL TERBIT</span><h3>${escapeHTML(x)}</h3><p>Topik ini dapat dikembangkan menjadi artikel mahasiswa dengan rumusan masalah, analisis sumber hukum primer, dan referensi ilmiah.</p><div class="detail-links"><a href="#kirim" onclick="goHomeSection('kirim');return false;">Kembangkan dan kirim artikel ↗</a></div></article>`).join('');
+}
+function renderField(slug){
+ const d=fieldData[slug]; if(!d)return false;
+ document.body.classList.add('detail-mode');
+ document.getElementById('detailContent').innerHTML=`<a class="detail-back" href="#bidang" onclick="return goHomeSection('bidang')">← Kembali ke semua bidang</a>
+ <div class="detail-hero"><div class="eyebrow">Bidang khusus · INFORMASI PIDANA</div><h1>${escapeHTML(d.title)}</h1><p>${escapeHTML(d.desc)}</p></div>
+ <nav class="detail-tabs" aria-label="Navigasi halaman bidang"><a href="#artikel-bidang">Artikel mahasiswa</a><a href="#peraturan-bidang">Peraturan terkait</a><a href="#putusan-bidang">Putusan pengadilan</a><a href="#referensi-bidang">Referensi ilmiah</a></nav>
+ <div class="detail-columns">
+  <section class="detail-panel full" id="artikel-bidang"><h2>Artikel Mahasiswa</h2><p class="detail-intro">Kumpulan tulisan yang sudah lolos proses editorial akan ditampilkan di sini.</p><div class="detail-empty"><strong>Belum ada artikel mahasiswa yang dipublikasikan pada halaman ini.</strong><br>Judul ide di bawah hanya contoh topik awal, bukan tulisan mahasiswa yang sudah terbit.</div><div class="detail-list" style="margin-top:12px">${renderList(d.ideas,'idea',slug)}</div></section>
+  <section class="detail-panel" id="peraturan-bidang"><h2>Daftar Peraturan Terkait</h2><p class="detail-intro">Daftar awal untuk penelusuran. Status berlaku, perubahan, dan hubungan antarperaturan wajib diperiksa kembali pada sumber resmi.</p><div class="detail-list">${renderList(d.laws,'law',slug)}</div></section>
+  <section class="detail-panel" id="putusan-bidang"><h2>Putusan Pengadilan</h2><p class="detail-intro">Topik penelusuran putusan yang relevan dengan bidang ini. Tautan membawa pembaca ke portal resmi untuk pencarian manual.</p><div class="detail-list">${renderList(d.cases,'case',slug)}</div></section>
+  <section class="detail-panel full" id="referensi-bidang"><h2>Referensi Ilmiah</h2><p class="detail-intro">Buku dan karya akademik sebagai titik awal kajian. Sebelum dikutip, verifikasi edisi, tahun terbit, penerbit, dan halaman dari katalog perpustakaan atau naskah asli.</p><div class="detail-columns">${renderList(d.refs,'ref',slug)}</div></section>
+ </div><p class="detail-note">Catatan editorial: prototipe ini belum terhubung ke basis data artikel, peraturan, atau putusan. Daftar di halaman bidang merupakan kurasi awal dan bukan pengganti verifikasi hukum.</p>`;
+ window.scrollTo({top:0,behavior:'smooth'});return true;
+}
+function goHomeSection(id){document.body.classList.remove('detail-mode');history.pushState(null,'','#'+id);setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}),0);return false}
+function routeFromHash(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('bidang/')){const slug=h.slice(7);if(renderField(slug))return}document.body.classList.remove('detail-mode')}
+document.querySelectorAll('.fields-grid [data-topic]').forEach(a=>a.addEventListener('click',e=>{const slug=a.getAttribute('href').slice('#bidang/'.length);if(fieldData[slug]){e.preventDefault();history.pushState(null,'','#bidang/'+slug);renderField(slug)}}));
+window.addEventListener('hashchange',routeFromHash);window.addEventListener('popstate',routeFromHash);routeFromHash();
+
+
+// Katalog dokumen manual: metadata tersimpan di localStorage browser, bukan server.
+const DOC_STORE='informasiPidanaManualDocs_v1';
+function loadManualDocs(){try{return JSON.parse(localStorage.getItem(DOC_STORE)||'[]')}catch(e){return []}}
+function saveManualDocs(items){try{localStorage.setItem(DOC_STORE,JSON.stringify(items));return true}catch(e){toast('Penyimpanan browser tidak tersedia. Ekspor data atau periksa pengaturan browser.');return false}}
+function safeText(s){return escapeHTML(s||'')}
+function renderManualDocs(){
+ const items=loadManualDocs(); const q=(document.getElementById('docSearch')?.value||'').trim().toLowerCase(); const type=document.getElementById('docFilter')?.value||'';
+ const shown=items.filter(x=>(!type||x.type===type)&&(!q||[x.title,x.type,x.field,x.identifier,x.url,x.notes].join(' ').toLowerCase().includes(q)));
+ document.getElementById('docCount').textContent=items.length+' dokumen tercatat';
+ const root=document.getElementById('manualDocList');
+ if(!shown.length){root.innerHTML='<div class="manual-empty">'+(items.length?'Tidak ada dokumen yang cocok dengan pencarian.':'Belum ada dokumen dalam katalog lokal. Tambahkan dokumen menggunakan formulir di sebelah kiri.')+'</div>';return}
+ root.innerHTML=shown.slice().reverse().map(x=>`<article class="manual-record"><div><div class="manual-meta">${safeText(x.type)} · ${safeText(x.field)}</div><h4>${safeText(x.title)}</h4>${x.identifier?`<p><strong>Identitas:</strong> ${safeText(x.identifier)}</p>`:''}${x.notes?`<p>${safeText(x.notes)}</p>`:''}${x.url?(/^https?:\/\//i.test(x.url)?`<a href="${safeText(x.url)}" target="_blank" rel="noopener">Buka tautan dokumen ↗</a>`:`<p><strong>Lokasi file:</strong> ${safeText(x.url)}</p>`):''}<p>Dicatat: ${safeText(x.createdAt||'')}</p></div><button type="button" data-delete-doc="${safeText(x.id)}" aria-label="Hapus dokumen">Hapus</button></article>`).join('');
+}
+document.getElementById('manualDocForm').addEventListener('submit',e=>{e.preventDefault();const item={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),title:document.getElementById('docTitle').value.trim(),type:document.getElementById('docType').value,field:document.getElementById('docField').value,identifier:document.getElementById('docIdentifier').value.trim(),url:document.getElementById('docUrl').value.trim(),notes:document.getElementById('docNotes').value.trim(),createdAt:new Date().toLocaleDateString('id-ID')};const items=loadManualDocs();items.push(item);if(saveManualDocs(items)){e.target.reset();renderManualDocs();toast('Metadata dokumen disimpan di browser ini.');}});
+document.getElementById('docSearch').addEventListener('input',renderManualDocs);
+document.getElementById('docFilter').addEventListener('change',renderManualDocs);
+document.getElementById('manualDocList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-doc]');if(!b)return;if(!confirm('Hapus catatan dokumen ini dari katalog lokal?'))return;saveManualDocs(loadManualDocs().filter(x=>x.id!==b.dataset.deleteDoc));renderManualDocs();toast('Catatan dokumen dihapus dari browser ini.');});
+document.getElementById('exportDocs').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'INFORMASI PIDANA',exportedAt:new Date().toISOString(),documents:loadManualDocs()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='arsip-dokumen-informasi-pidana.json';a.click();URL.revokeObjectURL(a.href);toast('Cadangan katalog diekspor. Simpan file JSON dengan aman.');});
+document.getElementById('importDocs').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const raw=JSON.parse(await file.text());const incoming=Array.isArray(raw)?raw:raw.documents;if(!Array.isArray(incoming))throw new Error('Format tidak dikenali');if(!confirm('Impor '+incoming.length+' catatan? Data yang ada akan digabungkan; ID duplikat dilewati.'))return;const existing=loadManualDocs();const ids=new Set(existing.map(x=>x.id));for(const x of incoming){if(x&&x.title&&x.type&&!ids.has(x.id)){existing.push({...x,id:x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,5)});ids.add(x.id)}}if(saveManualDocs(existing)){renderManualDocs();toast('Impor katalog selesai.');}}catch(err){alert('File JSON tidak dapat dibaca. Gunakan file cadangan yang diekspor dari INFORMASI PIDANA.')}finally{e.target.value='';}});
+renderManualDocs();
+
+</script>
+<script>
+// Panel umum: kirim naskah ke backend terpusat INFORMASI PIDANA.
+(()=>{
+ const form=document.getElementById('publicSubmissionForm'); if(!form)return;
+ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ form.addEventListener('submit',async e=>{e.preventDefault();const file=document.getElementById('submissionFile').files[0];if(!file)return;
+  if(!/\.(pdf|doc|docx)$/i.test(file.name)){alert('Format file harus PDF, DOC, atau DOCX.');return}
+  if(file.size>15*1024*1024){alert('Ukuran file maksimal 15 MB.');return}
+  const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Mengirim…';
+  try{const data=new FormData();data.append('author',document.getElementById('submissionAuthor').value.trim());data.append('email',document.getElementById('submissionEmail').value.trim());data.append('identity',document.getElementById('submissionIdentity').value.trim());data.append('title',document.getElementById('submissionTitle').value.trim());data.append('field',document.getElementById('submissionField').value);data.append('abstract',document.getElementById('submissionAbstract').value.trim());data.append('manuscript',file);
+   const res=await fetch('/api/submissions',{method:'POST',body:data});const out=await res.json();if(!res.ok)throw new Error(out.error||'Pengiriman gagal.');form.reset();document.getElementById('submissionNotice').textContent='Naskah berhasil dikirim ke server dan masuk ke antrean Redaksi.';alert('Terima kasih. Naskah berhasil diterima oleh Redaksi INFORMASI PIDANA.');
+  }catch(err){console.error(err);alert(err.message||'Server belum terhubung. Pastikan website dijalankan melalui server INFORMASI PIDANA.')}finally{btn.disabled=false;btn.textContent='Kirim ke Redaksi ↗'}
+ });
+ async function renderPublished(){try{const res=await fetch('/api/articles');if(!res.ok)return;const items=await res.json();const root=document.getElementById('publishedArticles');if(!root)return;if(!items.length){root.innerHTML='';return}root.innerHTML='<div class="section-head"><div><div class="kicker">Publikasi redaksi</div><h2>Artikel Terbit</h2></div></div><div class="article-grid">'+items.map(x=>`<article class="article"><div class="article-visual">§</div><div class="article-body"><div class="article-tag">${esc(x.field)}</div><h3>${esc(x.title)}</h3><p>${esc(x.abstract)}</p><div class="byline">${esc(x.author)} · TERBIT ${esc(x.publishedAt||'')}</div></div></article>`).join('')+'</div>'}catch(e){console.warn('Daftar artikel belum dapat dimuat',e)}}
+ renderPublished();
+})();
+</script>
+
+<button class="visual-edit-launch" id="openVisualEditor" type="button" hidden>✎ Edit Tampilan</button>
+<div class="visual-edit-backdrop" id="visualEditor" role="dialog" aria-modal="true" aria-labelledby="visualEditorTitle">
+ <div class="visual-edit-panel">
+  <div class="visual-edit-head"><div><h2 id="visualEditorTitle">Editor Visual INFORMASI PIDANA</h2><p>Ubah logo, gambar, video, warna, dan kalimat website tanpa mengubah kode.</p></div><button class="visual-edit-close" id="closeVisualEditor" type="button">Tutup ✕</button></div>
+  <div class="visual-edit-body">
+   <section class="visual-edit-group" id="textEditorGroup"><h3>0. Edit kalimat website</h3><p>Aktifkan mode edit, lalu klik kalimat yang ingin diubah langsung pada halaman. Setelah selesai, simpan perubahan. Kamu dapat mengubah judul, paragraf, label navigasi, dan teks pada bagian-bagian website.</p><div class="visual-edit-actions"><button type="button" id="startTextEdit">Mulai edit kalimat</button><button type="button" id="saveTextEdit" disabled>Simpan kalimat</button><button type="button" id="cancelTextEdit" disabled>Batalkan</button></div><p class="visual-edit-note" id="textEditStatus">Mode edit belum aktif. Buka bagian website yang ingin diedit, lalu aktifkan mode ini.</p></section>
+   <section class="visual-edit-group"><h3>1. Logo website</h3><p>Logo diperbarui pada header dan footer.</p><label class="visual-edit-field">Pilih gambar logo<input type="file" id="editLogoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label><label class="visual-edit-field">Atau pilih video logo (MP4/WebM)<input type="file" id="editLogoVideoFile" accept="video/mp4,video/webm"></label><div class="visual-edit-preview" id="logoPreview">Logo teks awal digunakan.</div><p class="visual-edit-note">Video logo tampil pada area logo header/footer. Gunakan video pendek, tanpa suara, maksimal 8 MB agar tetap ringan.</p><div class="visual-edit-actions"><button type="button" data-reset-image="logo">Reset logo</button></div></section>
+   <section class="visual-edit-group"><h3>2. Logo-logo kecil dan ikon</h3><p>Ganti ikon kecil pada kartu bidang hukum, sumber hukum, serta favicon tab browser. Pilih jenis ikon, unggah gambar, lalu simpan.</p><label class="visual-edit-field">Bagian ikon<select id="editIconSelect"></select></label><label class="visual-edit-field">Unggah logo/ikon kecil<input type="file" id="editIconFile" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label><div class="visual-edit-preview" id="iconPreview">Pilih bagian ikon.</div><div class="visual-edit-actions"><button type="button" id="resetSelectedIcon">Reset ikon terpilih</button></div><label class="visual-edit-field">Favicon / ikon tab browser<input type="file" id="editFaviconFile" accept="image/png,image/jpeg,image/webp,image/x-icon,image/svg+xml"></label><div class="visual-edit-preview" id="faviconPreview">Favicon bawaan browser.</div><div class="visual-edit-actions"><button type="button" id="resetFavicon">Reset favicon</button></div><p class="visual-edit-note">Gunakan gambar persegi, idealnya PNG atau SVG transparan. Ikon kecil akan dipotong menyesuaikan ruang yang tersedia.</p></section>
+   <section class="visual-edit-group"><h3>3. Banner utama</h3><p>Pilih gambar atau video sebagai latar halaman depan. Video diputar otomatis, berulang, dan tanpa suara.</p><label class="visual-edit-field">Pilih gambar banner (opsional)<input type="file" id="editHeroFile" accept="image/png,image/jpeg,image/webp"></label><label class="visual-edit-field">Pilih video banner (MP4/WebM)<input type="file" id="editHeroVideoFile" accept="video/mp4,video/webm"></label><div class="visual-edit-preview" id="heroPreview">Belum ada banner khusus.</div><div class="visual-edit-actions"><button type="button" data-reset-image="hero">Hapus gambar/video banner</button></div><p class="visual-edit-note">Gunakan video pendek, format MP4 H.264 atau WebM, disarankan 10–20 detik dan maksimal 12 MB. Video disimpan di penyimpanan lokal browser perangkat ini.</p></section>
+   <section class="visual-edit-group"><h3>4. Gambar bidang hukum</h3><p>Pilih bidang, lalu unggah gambar untuk kartu dan halaman detail bidang.</p><label class="visual-edit-field">Bidang hukum<select id="editFieldSelect"></select></label><label class="visual-edit-field">Pilih gambar<input type="file" id="editFieldFile" accept="image/png,image/jpeg,image/webp"></label><div class="visual-edit-preview" id="fieldPreview">Pilih bidang hukum.</div><div class="visual-edit-actions"><button type="button" data-reset-image="field">Hapus gambar bidang terpilih</button></div></section>
+   <section class="visual-edit-group"><h3>5. Warna identitas</h3><p>Atur warna utama dan aksen website.</p><label class="visual-edit-field">Warna utama <input type="color" id="editNavy" value="#14243a"></label><label class="visual-edit-field">Warna aksen <input type="color" id="editAccent" value="#b73542"></label></section>
+   <p class="visual-edit-note">Perubahan diterapkan sementara di pratinjau. Klik Simpan perubahan untuk menerbitkan desain ke server agar tampil pada semua perangkat. Editor hanya tersedia setelah admin login. Hindari gambar berukuran sangat besar; disarankan di bawah 2 MB per gambar.</p>
+  </div>
+  <div class="visual-edit-foot"><div><button class="secondary" id="exportVisualDesign" type="button">Ekspor desain</button> <button class="secondary" id="importVisualDesignBtn" type="button">Impor desain</button><input id="importVisualDesign" type="file" accept="application/json,.json" hidden></div><div><button class="secondary" id="resetVisualDesign" type="button">Reset semua</button> <button id="saveVisualDesign" type="button">Simpan perubahan</button></div></div>
+ </div>
+</div>
+<script>
+(()=>{
+ const KEY='informasiPidanaVisualDesign_v1';
+ const VIDEO_DB='informasiPidanaMediaDB', VIDEO_STORE='media'; let heroVideoBlob=null, heroVideoUrl='', logoVideoBlob=null, logoVideoUrl='';
+ const iconTargets=[...Array.from(document.querySelectorAll('.cat-icon')).map((el,i)=>({key:'bidang-'+i,label:'Ikon bidang hukum '+(i+1),el})),...Array.from(document.querySelectorAll('.source-icon')).map((el,i)=>({key:'sumber-'+i,label:'Ikon sumber hukum '+(i+1),el}))];
+ const iconDefaults=new Map(iconTargets.map(x=>[x.key,x.el.innerHTML]));
+ const fields=[['teori-asas','Teori dan asas hukum pidana'],['pidana-materiil','Hukum pidana materiil'],['acara-pidana','Hukum acara pidana'],['pemidanaan','Pemidanaan dan pemasyarakatan'],['pidana-khusus','Tindak pidana khusus'],['pidana-lingkungan','Pidana lingkungan'],['siber-dan-teknologi','Siber dan teknologi'],['pidana-anak','Pidana anak'],['kriminologi-dan-viktimologi','Kriminologi dan viktimologi'],['ilmu-forensik-dan-kriminalistik','Ilmu forensik dan kriminalistik']];
+ const $=id=>document.getElementById(id); let design={logo:'',logoVideo:false,favicon:'',icons:{},hero:'',heroVideo:false,fields:{},navy:'#14243a',accent:'#b73542'};
+ try{design={...design,...JSON.parse(localStorage.getItem(KEY)||'{}')};design.fields=design.fields||{}}catch(e){}
+ const toastMsg=m=>{const t=document.querySelector('.toast');if(t){t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}else alert(m)};
+ const TEXT_KEY='informasiPidanaTextEdits_v1'; let textEditing=false, textOriginals=new Map(); let remoteTextEdits={}; let remoteReady=false;
+ const editableSelector='h1,h2,h3,h4,p,.kicker,.sub,.eyebrow,.hero-card-top span,.hero-note,nav a,.footer a,.footer-bottom span,.section-head .sub';
+ const textTargets=()=>Array.from(document.querySelectorAll(editableSelector)).filter(el=>!el.closest('#visualEditor')&&!el.closest('.visual-edit-launch')&&!el.closest('.toast')&&!el.closest('script')&&!el.closest('style'));
+ const textKey=(el)=>{const all=textTargets(),tag=el.tagName.toLowerCase(),same=all.filter(x=>x.tagName.toLowerCase()===tag),idx=same.indexOf(el);return (location.hash||'#beranda')+'|'+tag+'|'+idx};
+ function restoreTextEdits(){let saved={};try{saved={...JSON.parse(localStorage.getItem(TEXT_KEY)||'{}'),...remoteTextEdits}}catch(e){saved=remoteTextEdits||{}}textTargets().forEach(el=>{const key=textKey(el);if(Object.prototype.hasOwnProperty.call(saved,key))el.innerHTML=saved[key]})}
+ function setTextEditMode(on){textEditing=on;const targets=textTargets();if(on){textOriginals=new Map();targets.forEach(el=>{textOriginals.set(el,el.innerHTML);el.contentEditable='true';el.classList.add('ip-text-editing');el.setAttribute('spellcheck','true')});$('textEditStatus').textContent='Mode edit aktif: klik teks pada halaman dan ubah kalimatnya. Klik Simpan kalimat setelah selesai.'}else{targets.forEach(el=>{el.contentEditable='false';el.classList.remove('ip-text-editing')});$('textEditStatus').textContent='Mode edit tidak aktif.'} $('startTextEdit').disabled=on;$('saveTextEdit').disabled=!on;$('cancelTextEdit').disabled=!on}
+ function saveTextEdits(){let saved={};try{saved=JSON.parse(localStorage.getItem(TEXT_KEY)||'{}')}catch(e){}textTargets().forEach(el=>{const key=textKey(el);saved[key]=el.innerHTML});try{localStorage.setItem(TEXT_KEY,JSON.stringify(saved));remoteTextEdits=saved;setTextEditMode(false);restoreTextEdits();toastMsg('Kalimat diubah. Klik Simpan perubahan untuk menerbitkan ke semua pengunjung.')}catch(e){alert('Penyimpanan teks gagal. Periksa ruang penyimpanan browser.')}}
+ const fileData=file=>new Promise((resolve,reject)=>{if(!file)return resolve('');if(file.size>2*1024*1024)return reject(Error('Ukuran gambar maksimal 2 MB.'));const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
+ const openVideoDB=()=>new Promise((resolve,reject)=>{const req=indexedDB.open(VIDEO_DB,2);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(VIDEO_STORE))req.result.createObjectStore(VIDEO_STORE);if(!req.result.objectStoreNames.contains('submissions'))req.result.createObjectStore('submissions',{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+ const putMedia=async(key,blob)=>{const db=await openVideoDB();return new Promise((resolve,reject)=>{const tx=db.transaction(VIDEO_STORE,'readwrite');tx.objectStore(VIDEO_STORE).put(blob,key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})};
+ const getMedia=async(key)=>{const db=await openVideoDB();return new Promise((resolve,reject)=>{const tx=db.transaction(VIDEO_STORE,'readonly');const r=tx.objectStore(VIDEO_STORE).get(key);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error)})};
+ const deleteMedia=async(key)=>{try{const db=await openVideoDB();await new Promise((resolve,reject)=>{const tx=db.transaction(VIDEO_STORE,'readwrite');tx.objectStore(VIDEO_STORE).delete(key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}catch(e){}};
+ const saveVideo=blob=>putMedia('hero',blob), getVideo=()=>getMedia('hero'), deleteVideo=()=>deleteMedia('hero');
+ const saveLogoVideo=blob=>putMedia('logo',blob), getLogoVideo=()=>getMedia('logo'), deleteLogoVideo=()=>deleteMedia('logo');
+ const fillSelect=()=>{ $('editFieldSelect').innerHTML=fields.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('')};
+ const preview=(id,src,empty)=>$(id).innerHTML=src?`<img src="${src}" alt="Pratinjau gambar">`:`<span>${empty}</span>`;
+ function videoPreview(){const el=$('heroPreview');if(heroVideoBlob){const u=URL.createObjectURL(heroVideoBlob);el.innerHTML=`<video src="${u}" controls muted playsinline></video><span>Video banner terpilih</span>`}else preview('heroPreview',design.hero,'Belum ada gambar/video banner.');const lp=$('logoPreview');if(logoVideoBlob){const u=URL.createObjectURL(logoVideoBlob);lp.innerHTML=`<video src="${u}" controls muted playsinline style="width:90px;height:90px;object-fit:cover"></video><span>Video logo terpilih</span>`}else preview('logoPreview',design.logo,'Logo teks awal digunakan.')}
+ async function applyVideo(){const hero=document.querySelector('.hero');if(!hero)return;let v=hero.querySelector('.hero-bg-video');if(!v){v=document.createElement('video');v.className='hero-bg-video';v.autoplay=true;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('aria-hidden','true');hero.prepend(v)}if(design.heroVideo){try{const blob=heroVideoBlob||await getVideo();if(blob){if(heroVideoUrl)URL.revokeObjectURL(heroVideoUrl);heroVideoUrl=URL.createObjectURL(blob);v.src=heroVideoUrl;hero.classList.add('has-custom-video');hero.classList.remove('has-custom-image');v.play().catch(()=>{})}}catch(e){console.warn('Video banner tidak dapat dimuat',e)}}else{hero.classList.remove('has-custom-video');v.removeAttribute('src');v.load();if(heroVideoUrl){URL.revokeObjectURL(heroVideoUrl);heroVideoUrl=''}}}
+ const fieldAliases={'teori-dan-asas-hukum-pidana':'teori-asas','hukum-pidana-materiil':'pidana-materiil','hukum-acara-pidana':'acara-pidana','pemidanaan-dan-pemasyarakatan':'pemidanaan','tindak-pidana-khusus':'pidana-khusus'};
+ const fieldImageFor=slug=>design.fields?.[slug]||design.fields?.[fieldAliases[slug]]||'';
+ function apply(){
+  document.documentElement.style.setProperty('--navy',design.navy||'#14243a');document.documentElement.style.setProperty('--red',design.accent||'#b73542');
+  document.querySelectorAll('.brand-mark').forEach(el=>{if(design.logoVideo){if(logoVideoBlob||logoVideoUrl){if(logoVideoBlob){if(logoVideoUrl)URL.revokeObjectURL(logoVideoUrl);logoVideoUrl=URL.createObjectURL(logoVideoBlob)}el.innerHTML=`<video src="${logoVideoUrl}" autoplay muted loop playsinline aria-label="Video logo INFORMASI PIDANA" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"></video>`;el.style.background='transparent';el.style.overflow='hidden'}}else if(design.logo){el.innerHTML=`<img src="${design.logo}" alt="Logo INFORMASI PIDANA" style="width:100%;height:100%;object-fit:contain;border-radius:inherit">`;el.style.background='transparent';el.style.overflow='hidden'}else{el.textContent='§';el.style.background='var(--red)'}});
+  iconTargets.forEach(x=>{const src=design.icons?.[x.key];if(src){x.el.innerHTML=`<img src="${src}" alt="Ikon" style="width:100%;height:100%;max-width:26px;max-height:26px;object-fit:contain">`;x.el.style.display='grid';x.el.style.placeItems='center'}else{x.el.innerHTML=iconDefaults.get(x.key)||x.el.innerHTML}});
+  let fav=document.querySelector('link[data-ip-favicon]');if(!fav){fav=document.createElement('link');fav.rel='icon';fav.setAttribute('data-ip-favicon','1');document.head.appendChild(fav)}if(design.favicon)fav.href=design.favicon;else fav.removeAttribute('href');
+  const hero=document.querySelector('.hero');if(hero){hero.classList.toggle('has-custom-image',!!design.hero&&!design.heroVideo);hero.style.backgroundImage=design.hero&&!design.heroVideo?`linear-gradient(115deg,#14243add,#203954bb),url("${design.hero}")`:'';applyVideo()}
+  document.querySelectorAll('.fields-grid [data-topic]').forEach(a=>{const slug=(a.getAttribute('href')||'').split('/').pop();let media=a.querySelector('.category-media');if(!media){media=document.createElement('div');media.className='category-media';a.prepend(media)}const fieldImage=fieldImageFor(slug);media.style.backgroundImage=fieldImage?`url("${fieldImage}")`:'';media.style.display=fieldImage?'block':'none'});
+  const d=document.querySelector('.detail-hero');if(d){const slug=decodeURIComponent(location.hash.slice(1)).replace('bidang/','');const detailImage=fieldImageFor(slug);d.classList.toggle('has-custom-image',!!detailImage);d.style.backgroundImage=detailImage?`linear-gradient(115deg,#14243ad9,#29445ed9),url("${detailImage}")`:''}
+  restoreTextEdits();
+ }
+ function refresh(){preview('logoPreview',design.logo,'Logo teks awal digunakan.');videoPreview();const slug=$('editFieldSelect').value;preview('fieldPreview',design.fields[slug],'Belum ada gambar untuk bidang ini.');const ik=$('editIconSelect')?.value;preview('iconPreview',design.icons?.[ik],'Ikon bawaan digunakan.');preview('faviconPreview',design.favicon,'Favicon bawaan browser.');$('editNavy').value=design.navy||'#14243a';$('editAccent').value=design.accent||'#b73542'}
+ function open(){ $('visualEditor').classList.add('open');refresh()}function close(){ $('visualEditor').classList.remove('open')}
+ fillSelect();$('editIconSelect').innerHTML=iconTargets.map(x=>`<option value="${x.key}">${x.label}</option>`).join('');$('editIconSelect').addEventListener('change',refresh);$('startTextEdit').addEventListener('click',()=>setTextEditMode(true));$('saveTextEdit').addEventListener('click',saveTextEdits);$('cancelTextEdit').addEventListener('click',()=>{textOriginals.forEach((html,el)=>{el.innerHTML=html});setTextEditMode(false)});$('openVisualEditor').addEventListener('click',open);$('closeVisualEditor').addEventListener('click',close);$('visualEditor').addEventListener('click',e=>{if(e.target===$('visualEditor'))close()});$('editFieldSelect').addEventListener('change',refresh);
+ $('editLogoFile').addEventListener('change',async e=>{try{design.logo=await fileData(e.target.files[0]);design.logoVideo=false;logoVideoBlob=null;await deleteLogoVideo();apply();refresh()}catch(err){alert(err.message)}e.target.value='';});
+ $('editLogoVideoFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!/^video\/(mp4|webm)$/.test(f.type)){alert('Pilih video logo MP4 atau WebM.');e.target.value='';return}if(f.size>8*1024*1024){alert('Ukuran video logo maksimal 8 MB.');e.target.value='';return}logoVideoBlob=f;design.logoVideo=true;design.logo='';apply();refresh();e.target.value='';});
+ $('editIconFile').addEventListener('change',async e=>{try{const k=$('editIconSelect').value;design.icons[k]=await fileData(e.target.files[0]);apply();refresh()}catch(err){alert(err.message)}});
+ $('resetSelectedIcon').addEventListener('click',()=>{delete design.icons[$('editIconSelect').value];apply();refresh()});
+ $('editFaviconFile').addEventListener('change',async e=>{try{design.favicon=await fileData(e.target.files[0]);apply();refresh()}catch(err){alert(err.message)}});
+ $('resetFavicon').addEventListener('click',()=>{design.favicon='';apply();refresh()});
+ $('editHeroFile').addEventListener('change',async e=>{try{design.hero=await fileData(e.target.files[0]);design.heroVideo=false;heroVideoBlob=null;await deleteVideo();apply();refresh()}catch(err){alert(err.message)}});
+ $('editHeroVideoFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!/^video\/(mp4|webm)$/.test(f.type)){alert('Pilih video MP4 atau WebM.');return}if(f.size>12*1024*1024){alert('Ukuran video maksimal 12 MB.');e.target.value='';return}heroVideoBlob=f;design.heroVideo=true;design.hero='';apply();refresh();e.target.value='';});
+ $('editFieldFile').addEventListener('change',async e=>{try{design.fields[$('editFieldSelect').value]=await fileData(e.target.files[0]);refresh()}catch(err){alert(err.message)}});
+ $('editNavy').addEventListener('input',e=>{design.navy=e.target.value;apply()});$('editAccent').addEventListener('input',e=>{design.accent=e.target.value;apply()});
+ document.querySelectorAll('[data-reset-image]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.resetImage;if(k==='logo'){design.logo='';design.logoVideo=false;logoVideoBlob=null;deleteLogoVideo();if(logoVideoUrl){URL.revokeObjectURL(logoVideoUrl);logoVideoUrl=''}}if(k==='hero'){design.hero='';design.heroVideo=false;heroVideoBlob=null;deleteVideo();}if(k==='field')delete design.fields[$('editFieldSelect').value];refresh();apply()}));
+ async function blobToDataURL(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob)})}
+ async function publishVisualDesign(){if(!remoteReady)throw Error('Belum dapat memeriksa sesi admin. Muat ulang halaman setelah login.');const me=await fetch('/api/me',{credentials:'same-origin'}).then(r=>r.json());if(!me.authenticated)throw Error('Silakan login melalui Panel Admin terlebih dahulu.');if(design.heroVideo){heroVideoBlob=heroVideoBlob||await getVideo();if(!heroVideoBlob)throw Error('Unggah ulang video banner sebelum menerbitkan.')}if(design.logoVideo){logoVideoBlob=logoVideoBlob||await getLogoVideo();if(!logoVideoBlob)throw Error('Unggah ulang video logo sebelum menerbitkan.')}const textEdits={};try{Object.assign(textEdits,JSON.parse(localStorage.getItem(TEXT_KEY)||'{}'))}catch{}Object.assign(textEdits,remoteTextEdits);const payload={...design,textEdits};if(design.heroVideo)payload.heroVideoData=await blobToDataURL(heroVideoBlob);if(design.logoVideo)payload.logoVideoData=await blobToDataURL(logoVideoBlob);const r=await fetch('/api/site-settings',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({design:payload})});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Gagal menerbitkan desain.');localStorage.setItem(KEY,JSON.stringify(design));remoteTextEdits=textEdits;toastMsg('Berhasil diterbitkan. Tampilan baru akan terlihat oleh seluruh pengunjung.')}
+ $('saveVisualDesign').addEventListener('click',async()=>{try{if(design.heroVideo&&heroVideoBlob)await saveVideo(heroVideoBlob);if(design.logoVideo&&logoVideoBlob)await saveLogoVideo(logoVideoBlob);await publishVisualDesign()}catch(e){alert('Gagal menerbitkan: '+(e.message||'Periksa koneksi atau login admin.'))}});
+ $('resetVisualDesign').addEventListener('click',()=>{if(!confirm('Kembalikan seluruh logo, gambar, dan warna ke tampilan awal?'))return;design={logo:'',logoVideo:false,favicon:'',icons:{},hero:'',heroVideo:false,fields:{},navy:'#14243a',accent:'#b73542'};heroVideoBlob=null;logoVideoBlob=null;deleteVideo();deleteLogoVideo();localStorage.removeItem(KEY);apply();refresh();toastMsg('Desain dikembalikan ke tampilan awal.')});
+ $('exportVisualDesign').addEventListener('click',async()=>{const out={...design,textEdits:(()=>{try{return JSON.parse(localStorage.getItem(TEXT_KEY)||'{}')}catch(e){return {}}})()};if(design.heroVideo){const b=heroVideoBlob||await getVideo();if(b){out.heroVideoData=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)})}}if(design.logoVideo){const b=logoVideoBlob||await getLogoVideo();if(b){out.logoVideoData=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)})}}const blob=new Blob([JSON.stringify({app:'INFORMASI PIDANA visual design',version:2,design:out})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='desain-visual-informasi-pidana.json';a.click();URL.revokeObjectURL(a.href)});
+ $('importVisualDesignBtn').addEventListener('click',()=>$('importVisualDesign').click());
+ $('importVisualDesign').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+   const raw=JSON.parse(await f.text());if(!raw.design||raw.app!=='INFORMASI PIDANA visual design')throw Error('Format desain tidak dikenali.');
+   const incoming={...raw.design};
+   if(incoming.textEdits){localStorage.setItem(TEXT_KEY,JSON.stringify(incoming.textEdits));delete incoming.textEdits;}
+   const dataToBlob=(data,label)=>{if(typeof data!=='string'||!data.startsWith('data:video/'))throw Error('Data '+label+' tidak valid.');const parts=data.split(',');const mime=(parts[0].match(/data:(.*?);base64/)||[])[1]||'video/mp4';const bytes=atob(parts[1]);const arr=new Uint8Array(bytes.length);for(let i=0;i<bytes.length;i++)arr[i]=bytes.charCodeAt(i);return new Blob([arr],{type:mime});};
+   if(incoming.heroVideoData){heroVideoBlob=dataToBlob(incoming.heroVideoData,'video banner');await saveVideo(heroVideoBlob);delete incoming.heroVideoData;}
+   else if(incoming.heroVideo){const existing=await getVideo();if(!existing)throw Error('Video banner tidak ditemukan dalam file.');heroVideoBlob=existing;}
+   else{heroVideoBlob=null;await deleteVideo();}
+   if(incoming.logoVideoData){logoVideoBlob=dataToBlob(incoming.logoVideoData,'video logo');await saveLogoVideo(logoVideoBlob);delete incoming.logoVideoData;}
+   else if(incoming.logoVideo){const existing=await getLogoVideo();if(!existing)throw Error('Video logo tidak ditemukan dalam file.');logoVideoBlob=existing;}
+   else{logoVideoBlob=null;await deleteLogoVideo();}
+   design={...design,...incoming,fields:incoming.fields||{},icons:incoming.icons||{}};
+   localStorage.setItem(KEY,JSON.stringify(design));apply();refresh();
+   toastMsg('Desain berhasil diimpor: warna, ikon, gambar, video logo, dan video banner telah diterapkan.');
+  }catch(err){console.error(err);alert('Impor desain gagal: '+(err.message||'File tidak dapat dibaca. Pastikan ruang penyimpanan browser mencukupi.'));}
+  e.target.value='';
+ });
+ window.addEventListener('hashchange',()=>setTimeout(apply,50));
+ async function hydrateRemote(){try{const [settings,me]=await Promise.all([fetch('/api/site-settings',{cache:'no-store'}).then(r=>r.ok?r.json():{design:null}),fetch('/api/me',{credentials:'same-origin'}).then(r=>r.ok?r.json():{authenticated:false})]);if(settings.design){const incoming={...settings.design};remoteTextEdits=incoming.textEdits||{};delete incoming.textEdits;const decodeVideo=data=>{if(typeof data!=='string'||!data.startsWith('data:video/'))return null;const [meta,b64]=data.split(',');const mime=(meta.match(/data:(.*?);base64/)||[])[1]||'video/mp4';const bin=atob(b64),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime})};if(incoming.heroVideoData){heroVideoBlob=decodeVideo(incoming.heroVideoData);if(heroVideoBlob)await saveVideo(heroVideoBlob);delete incoming.heroVideoData}if(incoming.logoVideoData){logoVideoBlob=decodeVideo(incoming.logoVideoData);if(logoVideoBlob)await saveLogoVideo(logoVideoBlob);delete incoming.logoVideoData}design={...design,...incoming,fields:incoming.fields||{},icons:incoming.icons||{}};localStorage.setItem(KEY,JSON.stringify(design));}if(me.authenticated)$('openVisualEditor').hidden=false;remoteReady=true;apply();refresh();}catch(e){remoteReady=false;console.warn('Pengaturan server belum dapat dimuat',e);apply()}}
+ hydrateRemote();
+})();
+</script>
+
+</body>
+</html>
