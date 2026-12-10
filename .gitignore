@@ -1,0 +1,11 @@
+# Secrets and local configuration
+assets/supabase-config.js
+.env
+.env.*
+!.env.example
+
+# Local dependencies and build output
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
