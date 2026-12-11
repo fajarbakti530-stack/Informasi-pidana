@@ -25,7 +25,8 @@ INFORMASI PIDANA merupakan platform digital untuk menyediakan informasi, literat
 - Express.js
 - Turso (libSQL) sebagai database jarak jauh
 - HTML, CSS, dan JavaScript
-- Multer untuk unggahan berkas sementara
+- Filestack untuk penyimpanan naskah, gambar, ikon, logo, dan video
+- Multer untuk menerima unggahan sementara di memori server
 - Helmet untuk pengamanan HTTP
 
 ## Struktur Proyek
@@ -54,9 +55,11 @@ Aplikasi akan membuat tabel `site_settings` dan `submissions` secara otomatis pa
 ## Database dan Penyimpanan Berkas
 
 - Data pengajuan artikel, status redaksi, catatan editor, dan pengaturan visual disimpan pada Turso.
-- Pada tahap migrasi ini, berkas naskah masih disimpan sementara pada filesystem server.
-- Integrasi Filestack akan dilakukan pada tahap berikutnya agar naskah, gambar, ikon, logo, dan video tidak bergantung pada filesystem server.
-- Pengaturan desain visual tetap disimpan sebagai dokumen JSON pada tabel `site_settings`. Simpan salinan ekspor desain sebelum perubahan besar.
+- Berkas naskah dikirim ke Filestack; database hanya menyimpan handle, nama, tipe, dan ukuran berkas.
+- Logo, favicon, ikon, gambar bidang, video logo, dan video banner diunggah ke Filestack melalui endpoint admin yang memerlukan sesi login.
+- Pengaturan desain visual disimpan sebagai JSON ringkas pada tabel `site_settings`, berisi URL aset Filestack, bukan data Base64.
+- Server membuat policy dan signature HMAC-SHA256 untuk unggah, baca, dan hapus. App Secret tidak pernah dikirim ke browser.
+- Simpan salinan ekspor desain secara berkala.
 
 ## Deployment
 
@@ -69,6 +72,8 @@ Tambahkan variabel berikut pada Environment Render:
 - `ADMIN_PASSWORD`
 - `SESSION_SECRET` (minimal 32 karakter)
 - `COOKIE_SECURE=true`
+- `FILESTACK_API_KEY`
+- `FILESTACK_APP_SECRET` (rahasia server; jangan pernah dimasukkan ke HTML atau JavaScript browser)
 
 Jangan pernah memasukkan nilai rahasia ke source code atau repositori GitHub.
 
@@ -80,7 +85,7 @@ Jangan pernah memasukkan nilai rahasia ke source code atau repositori GitHub.
 - Lakukan ekspor cadangan desain visual secara berkala.
 
 ## Status Proyek
-Backend telah dialihkan dari SQLite lokal ke Turso. Integrasi Filestack untuk penyimpanan berkas dan media merupakan tahap berikutnya.
+Backend menggunakan Turso untuk database dan Filestack untuk penyimpanan berkas/media. Uji koneksi dan unggah wajib dilakukan sebelum mengaktifkan Security di dashboard Filestack.
 
 ---
 **INFORMASI PIDANA**  
