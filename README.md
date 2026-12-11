@@ -1,4 +1,3 @@
-
 # INFORMASI PIDANA
 
 **Portal Informasi dan Literasi Hukum Pidana Indonesia**
@@ -7,98 +6,82 @@ INFORMASI PIDANA merupakan platform digital untuk menyediakan informasi, literat
 
 ## Fitur Utama
 
-### 1. Panel Publik
+### Panel Publik
 - Menampilkan informasi dan artikel hukum pidana.
 - Menyediakan fasilitas pengiriman naskah artikel.
-- Menyediakan informasi bidang-bidang hukum pidana.
+- Menyediakan informasi sepuluh bidang hukum pidana.
 - Menampilkan artikel yang telah dipublikasikan.
 
-### 2. Panel Admin dan Redaksi
+### Panel Admin dan Redaksi
 - Login administrator.
 - Melihat naskah yang masuk.
 - Memeriksa dan mengelola pengajuan artikel.
-- Mengubah status naskah.
-- Memberikan catatan editorial.
+- Mengubah status naskah dan memberikan catatan editorial.
 - Mengunduh berkas naskah.
-- Mengelola pengaturan website.
+- Mengelola pengaturan visual website.
 
 ## Teknologi
-
-Aplikasi ini menggunakan:
-- Node.js
+- Node.js 20 atau lebih baru
 - Express.js
-- SQLite
+- Turso (libSQL) sebagai database jarak jauh
 - HTML, CSS, dan JavaScript
-- Multer untuk pengelolaan unggahan berkas
+- Multer untuk unggahan berkas sementara
 - Helmet untuk pengamanan HTTP
 
 ## Struktur Proyek
-
-- `index.html` — halaman utama dan panel publik.
+- `index.html` — halaman utama dan editor visual.
 - `admin.html` — panel administrator dan redaksi.
 - `server.js` — server dan API aplikasi.
 - `package.json` — konfigurasi proyek dan dependensi.
 - `render.yaml` — konfigurasi deployment Render.
-- `.env.example` — contoh konfigurasi lingkungan.
-- `.gitignore` — daftar file yang tidak boleh diunggah.
-- `supabase/schema.sql` — skema Supabase terdahulu, tidak digunakan oleh backend SQLite saat ini.
+- `.env.example` — contoh variabel lingkungan.
 
 ## Menjalankan Aplikasi Secara Lokal
 
 Pastikan Node.js versi 20 atau lebih baru sudah terpasang.
 
-1. Unduh atau clone repositori.
+1. Clone atau unduh repositori.
 2. Buka terminal pada folder proyek.
-3. Instal dependensi:
-
-   ```bash
-   npm install
-   ```
-
+3. Jalankan `npm install`.
 4. Salin `.env.example` menjadi `.env`.
-5. Ubah konfigurasi pada `.env`, khususnya username, password administrator, dan session secret.
-6. Jalankan aplikasi:
+5. Isi `TURSO_DATABASE_URL` dan `TURSO_AUTH_TOKEN` dari dashboard Turso.
+6. Isi `ADMIN_USERNAME`, `ADMIN_PASSWORD` (minimal 12 karakter), dan `SESSION_SECRET` (minimal 32 karakter).
+7. Jalankan `npm start`.
+8. Buka `http://localhost:8000`.
 
-   ```bash
-   npm start
-   ```
+Aplikasi akan membuat tabel `site_settings` dan `submissions` secara otomatis pada database Turso saat server pertama kali berjalan.
 
-7. Buka aplikasi melalui alamat lokal yang sesuai dengan konfigurasi PORT, secara default:
+## Database dan Penyimpanan Berkas
 
-   `http://localhost:8000`
+- Data pengajuan artikel, status redaksi, catatan editor, dan pengaturan visual disimpan pada Turso.
+- Pada tahap migrasi ini, berkas naskah masih disimpan sementara pada filesystem server.
+- Integrasi Filestack akan dilakukan pada tahap berikutnya agar naskah, gambar, ikon, logo, dan video tidak bergantung pada filesystem server.
+- Pengaturan desain visual tetap disimpan sebagai dokumen JSON pada tabel `site_settings`. Simpan salinan ekspor desain sebelum perubahan besar.
 
-## Deployment Online
+## Deployment
 
-Aplikasi disiapkan untuk deployment menggunakan Render.
+Aplikasi disiapkan untuk deployment melalui Render. Blueprint saat ini masih menggunakan paket Starter dan persistent disk agar perilaku penyimpanan berkas lama tidak berubah sebelum integrasi Filestack selesai.
 
-File `render.yaml` berisi konfigurasi layanan, perintah instalasi, perintah menjalankan aplikasi, variabel lingkungan, dan penyimpanan permanen.
+Tambahkan variabel berikut pada Environment Render:
+- `TURSO_DATABASE_URL`
+- `TURSO_AUTH_TOKEN`
+- `ADMIN_USERNAME`
+- `ADMIN_PASSWORD`
+- `SESSION_SECRET` (minimal 32 karakter)
+- `COOKIE_SECURE=true`
 
-Deployment memerlukan:
-- Akun Render.
-- Repositori GitHub yang terhubung.
-- Username dan password administrator.
-- Persetujuan konfigurasi layanan dan biaya hosting.
-
-## Database dan Penyimpanan
-
-Aplikasi menggunakan SQLite untuk menyimpan data pengajuan artikel dan pengaturan website.
-
-Pada deployment Render, penyimpanan permanen diarahkan ke `/var/data`.
+Jangan pernah memasukkan nilai rahasia ke source code atau repositori GitHub.
 
 ## Keamanan
-
 - Jangan mengunggah file `.env` ke repositori publik.
-- Jangan mengunggah kata sandi administrator atau session secret.
-- Gunakan password administrator yang kuat.
+- Jangan membagikan Auth Token Turso, kata sandi administrator, atau session secret.
 - Gunakan HTTPS pada website produksi.
-- Lakukan pencadangan database dan berkas naskah secara berkala.
-- Batasi akses panel administrator kepada pihak yang berwenang.
+- Batasi akses panel administrator kepada pihak berwenang.
+- Lakukan ekspor cadangan desain visual secara berkala.
 
 ## Status Proyek
-
-INFORMASI PIDANA sedang dipersiapkan untuk deployment online dan pengujian fungsional.
+Backend telah dialihkan dari SQLite lokal ke Turso. Integrasi Filestack untuk penyimpanan berkas dan media merupakan tahap berikutnya.
 
 ---
-
 **INFORMASI PIDANA**  
 Portal Informasi dan Literasi Hukum Pidana Indonesia.
