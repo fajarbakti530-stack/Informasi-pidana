@@ -68,6 +68,23 @@ function filestackReadUrl(handle) {
   return 'https://cdn.filestackcontent.com/' + encodeURIComponent(handle) +
     '?policy=' + encodeURIComponent(signed.policy) + '&signature=' + encodeURIComponent(signed.signature);
 }
+async function deleteFilestackFile(handle) {
+  const signed = signFilestackPolicy({
+    expiry: Math.floor(Date.now() / 1000) + 5 * 60,
+    call: ['remove'],
+    handle
+  });
+  const url = new URL('https://www.filestackapi.com/api/file/' + encodeURIComponent(handle));
+  url.searchParams.set('key', FILESTACK_API_KEY);
+  url.searchParams.set('policy', signed.policy);
+  url.searchParams.set('signature', signed.signature);
+  const response = await fetch(url, { method: 'DELETE' });
+  if (!response.ok) {
+    const detail = await response.text().catch(() => '');
+    console.error('Filestack delete failed:', response.status, detail);
+    throw new Error('Berkas tidak dapat dihapus dari Filestack.');
+  }
+}
 async function uploadToFilestack(file, category) {
   const signed = signFilestackPolicy({
     expiry: Math.floor(Date.now() / 1000) + 5 * 60,
@@ -338,6 +355,7 @@ app.delete('/api/submissions/:id', auth, asyncRoute(async (req, res) => {
   const result = await db.execute({ sql: 'SELECT * FROM submissions WHERE id = ?', args: [req.params.id] });
   const row = result.rows[0];
   if (!row) return res.status(404).json({ error: 'Naskah tidak ditemukan.' });
+  await deleteFilestackFile(row.stored_name);
   await db.execute({ sql: 'DELETE FROM submissions WHERE id = ?', args: [row.id] });
   res.json({ ok: true });
 }));
