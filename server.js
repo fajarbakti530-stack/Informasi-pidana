@@ -208,7 +208,7 @@ const mediaUpload = multer({
     const ext = require('node:path').extname(file.originalname).toLowerCase();
     const allowed = ['.png', '.jpg', '.jpeg', '.webp', '.ico', '.mp4', '.webm'];
     if (!allowed.includes(ext)) return cb(new Error('Format media harus PNG, JPG, WEBP, ICO, MP4, atau WEBM.'));
-    if (!/^(image\/(png|jpeg|webp|x-icon)|video\/(mp4|webm))$/.test(file.mimetype)) {
+    if (!/^(image\/(png|jpeg|webp|x-icon|vnd\.microsoft\.icon)|video\/(mp4|webm))$/.test(file.mimetype)) {
       return cb(new Error('Jenis media tidak sesuai dengan format berkas.'));
     }
     cb(null, true);
@@ -289,7 +289,7 @@ app.post('/api/media', auth, mediaUpload.single('file'), asyncRoute(async (req, 
   if (!req.file) return res.status(400).json({ error: 'Pilih berkas media terlebih dahulu.' });
   if (req.file.size > 12 * 1024 * 1024) return res.status(413).json({ error: 'Ukuran media maksimal 12 MB.' });
   const uploaded = await uploadToFilestack(req.file, 'visual-media');
-  res.status(201).json({ ok: true, url: uploaded.url, handle: uploaded.handle, filename: uploaded.filename, size: uploaded.size });
+  res.status(201).json({ ok: true, url: filestackReadUrl(uploaded.handle), handle: uploaded.handle, filename: uploaded.filename, size: uploaded.size });
 }));
 
 app.get('/api/site-settings', asyncRoute(async (req, res) => {
