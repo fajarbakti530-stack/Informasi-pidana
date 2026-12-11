@@ -1,8 +1,8 @@
 {
   "name": "informasi-pidana",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Backend INFORMASI PIDANA dengan database SQLite dan panel redaksi terautentikasi",
+  "description": "Backend INFORMASI PIDANA dengan database Turso dan panel redaksi terautentikasi",
   "scripts": {
     "start": "node server.js"
   },
@@ -10,7 +10,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "better-sqlite3": "^11.8.1",
+    "@libsql/client": "^0.15.15",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "helmet": "^8.0.0",
