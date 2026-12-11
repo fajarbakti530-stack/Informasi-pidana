@@ -1,5 +1,4 @@
 # Blueprint deployment INFORMASI PIDANA pada Render.
-# Render akan meminta ADMIN_USERNAME dan ADMIN_PASSWORD saat setup pertama.
 services:
   - type: web
     name: informasi-pidana-portal
@@ -23,6 +22,10 @@ services:
         value: "true"
       - key: SESSION_SECRET
         generateValue: true
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
       - key: ADMIN_USERNAME
         sync: false
       - key: ADMIN_PASSWORD
