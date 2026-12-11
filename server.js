@@ -103,13 +103,15 @@ async function uploadToFilestack(file, category) {
     body: file.buffer
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok || !data.handle) {
+  const returnedUrl = typeof data.url === 'string' ? data.url : '';
+  const returnedHandle = data.handle || (returnedUrl ? new URL(returnedUrl).pathname.split('/').filter(Boolean).pop() : '');
+  if (!response.ok || !returnedHandle) {
     console.error('Filestack upload failed:', response.status, data);
     throw new Error('Filestack gagal menyimpan berkas. Periksa konfigurasi aplikasi Filestack.');
   }
   return {
-    handle: data.handle,
-    url: data.url || 'https://cdn.filestackcontent.com/' + data.handle,
+    handle: returnedHandle,
+    url: returnedUrl || 'https://cdn.filestackcontent.com/' + returnedHandle,
     filename: data.filename || file.originalname,
     size: Number(data.size || file.size),
     mimetype: data.mimetype || data.type || file.mimetype,
