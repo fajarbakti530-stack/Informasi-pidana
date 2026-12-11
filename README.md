@@ -63,7 +63,7 @@ Aplikasi akan membuat tabel `site_settings` dan `submissions` secara otomatis pa
 
 ## Deployment
 
-Aplikasi disiapkan untuk deployment melalui Render. Blueprint saat ini masih menggunakan paket Starter dan persistent disk agar perilaku penyimpanan berkas lama tidak berubah sebelum integrasi Filestack selesai.
+Aplikasi disiapkan untuk Render Free tanpa persistent disk. Render Free dapat menghentikan layanan setelah 15 menit tidak aktif dan filesystem-nya bersifat sementara; karena itu database menggunakan Turso dan seluruh berkas menggunakan Filestack. Paket gratis cocok untuk pengembangan/uji coba, bukan jaminan layanan produksi.
 
 Tambahkan variabel berikut pada Environment Render:
 - `TURSO_DATABASE_URL`
