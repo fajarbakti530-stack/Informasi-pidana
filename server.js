@@ -3,25 +3,27 @@ const multer = require('multer');
 const { createClient } = require('@libsql/client');
 const helmet = require('helmet');
 const crypto = require('node:crypto');
-const fs = require('node:fs');
-const path = require('node:path');
 require('dotenv').config();
 
 const app = express();
 const PORT = Number(process.env.PORT || 8000);
 const HOST = process.env.HOST || '0.0.0.0';
 const ROOT = __dirname;
-const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data'));
-const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const databaseUrl = process.env.TURSO_DATABASE_URL;
 const databaseToken = process.env.TURSO_AUTH_TOKEN;
 if (!databaseUrl || !databaseToken) {
-  console.error('Konfigurasi Turso belum lengkap. Isi TURSO_DATABASE_URL dan TURSO_AUTH_TOKEN pada environment.');
+  console.error('Konfigurasi Turso belum lengkap. Isi TURSO_DATABASE_URL dan TURSO_AUTH_TOKEN.');
   process.exit(1);
 }
 const db = createClient({ url: databaseUrl, authToken: databaseToken });
+
+const FILESTACK_API_KEY = process.env.FILESTACK_API_KEY;
+const FILESTACK_APP_SECRET = process.env.FILESTACK_APP_SECRET;
+if (!FILESTACK_API_KEY || !FILESTACK_APP_SECRET) {
+  console.error('Konfigurasi Filestack belum lengkap. Isi FILESTACK_API_KEY dan FILESTACK_APP_SECRET.');
+  process.exit(1);
+}
 
 const username = process.env.ADMIN_USERNAME;
 const password = process.env.ADMIN_PASSWORD;
@@ -50,6 +52,75 @@ const safeEqual = (a, b) => {
   const y = Buffer.from(b);
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 };
+
+function signFilestackPolicy(policy) {
+  const encoded = Buffer.from(JSON.stringify(policy)).toString('base64')
+    .replace(/\+/g, '-').replace(/\//g, '_');
+  const signature = crypto.createHmac('sha256', FILESTACK_APP_SECRET).update(encoded).digest('hex');
+  return { policy: encoded, signature };
+}
+function filestackReadUrl(handle) {
+  const signed = signFilestackPolicy({
+    expiry: Math.floor(Date.now() / 1000) + 24 * 60 * 60,
+    call: ['read'],
+    handle
+  });
+  return 'https://cdn.filestackcontent.com/' + encodeURIComponent(handle) +
+    '?policy=' + encodeURIComponent(signed.policy) + '&signature=' + encodeURIComponent(signed.signature);
+}
+async function uploadToFilestack(file, category) {
+  const signed = signFilestackPolicy({
+    expiry: Math.floor(Date.now() / 1000) + 5 * 60,
+    call: ['pick', 'store'],
+    maxSize: file.size
+  });
+  const url = new URL('https://www.filestackapi.com/api/store/S3');
+  url.searchParams.set('key', FILESTACK_API_KEY);
+  url.searchParams.set('policy', signed.policy);
+  url.searchParams.set('signature', signed.signature);
+  url.searchParams.set('filename', file.originalname);
+  url.searchParams.set('mimetype', file.mimetype);
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': file.mimetype || 'application/octet-stream' },
+    body: file.buffer
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.handle) {
+    console.error('Filestack upload failed:', response.status, data);
+    throw new Error('Filestack gagal menyimpan berkas. Periksa konfigurasi aplikasi Filestack.');
+  }
+  return {
+    handle: data.handle,
+    url: data.url || 'https://cdn.filestackcontent.com/' + data.handle,
+    filename: data.filename || file.originalname,
+    size: Number(data.size || file.size),
+    mimetype: data.mimetype || data.type || file.mimetype,
+    category
+  };
+}
+function signDesignUrls(value) {
+  if (typeof value === 'string' && /^https:\/\/cdn\.filestackcontent\.com\/[A-Za-z0-9_-]+(?:\?.*)?$/.test(value)) {
+    const handle = new URL(value).pathname.split('/').filter(Boolean)[0];
+    return handle ? filestackReadUrl(handle) : value;
+  }
+  if (Array.isArray(value)) return value.map(signDesignUrls);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, signDesignUrls(item)]));
+  }
+  return value;
+}
+function normalizeDesignUrls(value) {
+  if (typeof value === 'string' && value.startsWith('https://cdn.filestackcontent.com/')) {
+    const url = new URL(value);
+    return url.origin + url.pathname;
+  }
+  if (Array.isArray(value)) return value.map(normalizeDesignUrls);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, normalizeDesignUrls(item)]));
+  }
+  return value;
+}
 
 function makeToken() {
   const payload = Buffer.from(JSON.stringify({
@@ -94,22 +165,33 @@ const asyncRoute = handler => (req, res, next) => Promise.resolve(handler(req, r
 
 app.disable('x-powered-by');
 app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
-app.use(express.json({ limit: '30mb' }));
+app.use(express.json({ limit: '5mb' }));
 app.use('/api', sameOrigin);
 app.use((req, res, next) => {
   res.setHeader('Cache-Control', 'no-store');
   next();
 });
 
-const upload = multer({
-  storage: multer.diskStorage({
-    destination: (req, file, cb) => cb(null, UPLOAD_DIR),
-    filename: (req, file, cb) => cb(null, crypto.randomUUID() + path.extname(file.originalname).toLowerCase())
-  }),
+const memoryStorage = multer.memoryStorage();
+const manuscriptUpload = multer({
+  storage: memoryStorage,
   limits: { fileSize: 15 * 1024 * 1024, files: 1 },
   fileFilter: (req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase();
+    const ext = require('node:path').extname(file.originalname).toLowerCase();
     if (!['.pdf', '.doc', '.docx'].includes(ext)) return cb(new Error('Format naskah harus PDF, DOC, atau DOCX.'));
+    cb(null, true);
+  }
+});
+const mediaUpload = multer({
+  storage: memoryStorage,
+  limits: { fileSize: 15 * 1024 * 1024, files: 1 },
+  fileFilter: (req, file, cb) => {
+    const ext = require('node:path').extname(file.originalname).toLowerCase();
+    const allowed = ['.png', '.jpg', '.jpeg', '.webp', '.ico', '.mp4', '.webm'];
+    if (!allowed.includes(ext)) return cb(new Error('Format media harus PNG, JPG, WEBP, ICO, MP4, atau WEBM.'));
+    if (!/^(image\/(png|jpeg|webp|x-icon)|video\/(mp4|webm))$/.test(file.mimetype)) {
+      return cb(new Error('Jenis media tidak sesuai dengan format berkas.'));
+    }
     cb(null, true);
   }
 });
@@ -164,45 +246,38 @@ app.post('/api/logout', (req, res) => {
   res.json({ ok: true });
 });
 
-app.post('/api/submissions', upload.single('manuscript'), asyncRoute(async (req, res) => {
+app.post('/api/submissions', manuscriptUpload.single('manuscript'), asyncRoute(async (req, res) => {
   const body = req.body || {};
   for (const key of ['author', 'email', 'title', 'field', 'abstract']) {
-    if (typeof body[key] !== 'string' || !body[key].trim()) {
-      if (req.file) fs.rmSync(req.file.path, { force: true });
-      return res.status(400).json({ error: 'Lengkapi semua kolom wajib.' });
-    }
+    if (typeof body[key] !== 'string' || !body[key].trim()) return res.status(400).json({ error: 'Lengkapi semua kolom wajib.' });
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) || body.email.length > 160) {
-    if (req.file) fs.rmSync(req.file.path, { force: true });
-    return res.status(400).json({ error: 'Alamat email tidak valid.' });
-  }
-  if (!allowedFields.includes(body.field)) {
-    if (req.file) fs.rmSync(req.file.path, { force: true });
-    return res.status(400).json({ error: 'Bidang hukum tidak valid.' });
-  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) || body.email.length > 160) return res.status(400).json({ error: 'Alamat email tidak valid.' });
+  if (!allowedFields.includes(body.field)) return res.status(400).json({ error: 'Bidang hukum tidak valid.' });
   if (body.author.length > 120 || body.title.length > 220 || body.abstract.length > 1800 || String(body.identity || '').length > 120) {
-    if (req.file) fs.rmSync(req.file.path, { force: true });
     return res.status(400).json({ error: 'Ada isian yang melebihi batas karakter.' });
   }
   if (!req.file) return res.status(400).json({ error: 'Unggah file naskah terlebih dahulu.' });
+  const uploaded = await uploadToFilestack(req.file, 'manuscript');
   const id = 'IP-' + Date.now().toString(36).toUpperCase() + '-' + crypto.randomBytes(3).toString('hex').toUpperCase();
-  try {
-    await db.execute({
-      sql: 'INSERT INTO submissions (id, author, email, identity, title, field, abstract, file_name, stored_name, file_type, file_size, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, \'Masuk\', ?)',
-      args: [id, body.author.trim(), body.email.trim(), String(body.identity || '').trim(), body.title.trim(), body.field, body.abstract.trim(), path.basename(req.file.originalname), req.file.filename, req.file.mimetype, req.file.size, new Date().toISOString()]
-    });
-    res.status(201).json({ ok: true, id });
-  } catch (error) {
-    fs.rmSync(req.file.path, { force: true });
-    throw error;
-  }
+  await db.execute({
+    sql: 'INSERT INTO submissions (id, author, email, identity, title, field, abstract, file_name, stored_name, file_type, file_size, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, \'Masuk\', ?)',
+    args: [id, body.author.trim(), body.email.trim(), String(body.identity || '').trim(), body.title.trim(), body.field, body.abstract.trim(), uploaded.filename, uploaded.handle, uploaded.mimetype, uploaded.size, new Date().toISOString()]
+  });
+  res.status(201).json({ ok: true, id });
+}));
+
+app.post('/api/media', auth, mediaUpload.single('file'), asyncRoute(async (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'Pilih berkas media terlebih dahulu.' });
+  if (req.file.size > 12 * 1024 * 1024) return res.status(413).json({ error: 'Ukuran media maksimal 12 MB.' });
+  const uploaded = await uploadToFilestack(req.file, 'visual-media');
+  res.status(201).json({ ok: true, url: uploaded.url, handle: uploaded.handle, filename: uploaded.filename, size: uploaded.size });
 }));
 
 app.get('/api/site-settings', asyncRoute(async (req, res) => {
   const result = await db.execute({ sql: 'SELECT value FROM site_settings WHERE key = ?', args: ['visual'] });
   if (!result.rows.length) return res.json({ design: null });
   try {
-    return res.json({ design: JSON.parse(result.rows[0].value) });
+    return res.json({ design: signDesignUrls(JSON.parse(result.rows[0].value)) });
   } catch {
     return res.status(500).json({ error: 'Pengaturan tampilan rusak.' });
   }
@@ -211,8 +286,8 @@ app.get('/api/site-settings', asyncRoute(async (req, res) => {
 app.put('/api/site-settings', auth, asyncRoute(async (req, res) => {
   const design = req.body?.design;
   if (!design || typeof design !== 'object' || Array.isArray(design)) return res.status(400).json({ error: 'Format pengaturan tidak valid.' });
-  const raw = JSON.stringify(design);
-  if (Buffer.byteLength(raw, 'utf8') > 25 * 1024 * 1024) return res.status(413).json({ error: 'Ukuran desain maksimal 25 MB.' });
+  const raw = JSON.stringify(normalizeDesignUrls(design));
+  if (Buffer.byteLength(raw, 'utf8') > 5 * 1024 * 1024) return res.status(413).json({ error: 'Ukuran pengaturan desain maksimal 5 MB. Unggah media melalui Filestack.' });
   const updatedAt = new Date().toISOString();
   await db.execute({
     sql: 'INSERT INTO site_settings (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at',
@@ -238,9 +313,8 @@ app.get('/api/submissions/:id/file', auth, asyncRoute(async (req, res) => {
   const result = await db.execute({ sql: 'SELECT * FROM submissions WHERE id = ?', args: [req.params.id] });
   const row = result.rows[0];
   if (!row) return res.status(404).json({ error: 'Naskah tidak ditemukan.' });
-  const file = path.join(UPLOAD_DIR, path.basename(row.stored_name));
-  if (!fs.existsSync(file)) return res.status(404).json({ error: 'Berkas tidak ditemukan di server.' });
-  res.download(file, row.file_name);
+  const signedUrl = filestackReadUrl(row.stored_name);
+  res.redirect(302, signedUrl + '&dl=true');
 }));
 
 app.patch('/api/submissions/:id', auth, asyncRoute(async (req, res) => {
@@ -265,7 +339,6 @@ app.delete('/api/submissions/:id', auth, asyncRoute(async (req, res) => {
   const row = result.rows[0];
   if (!row) return res.status(404).json({ error: 'Naskah tidak ditemukan.' });
   await db.execute({ sql: 'DELETE FROM submissions WHERE id = ?', args: [row.id] });
-  fs.rmSync(path.join(UPLOAD_DIR, path.basename(row.stored_name)), { force: true });
   res.json({ ok: true });
 }));
 
