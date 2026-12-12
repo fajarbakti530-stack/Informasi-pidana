@@ -1,28 +1,22 @@
 const express = require('express');
 const multer = require('multer');
-const { createClient } = require('@libsql/client');
 const helmet = require('helmet');
 const crypto = require('node:crypto');
-require('dotenv').config();
 
 const app = express();
-const PORT = Number(process.env.PORT || 8000);
-const HOST = process.env.HOST || '0.0.0.0';
-const ROOT = __dirname;
-
 const databaseUrl = process.env.TURSO_DATABASE_URL;
 const databaseToken = process.env.TURSO_AUTH_TOKEN;
 if (!databaseUrl || !databaseToken) {
   console.error('Konfigurasi Turso belum lengkap. Isi TURSO_DATABASE_URL dan TURSO_AUTH_TOKEN.');
-  process.exit(1);
+  throw new Error('Konfigurasi environment belum lengkap.');
 }
-const db = createClient({ url: databaseUrl, authToken: databaseToken });
+let db;
 
 const FILESTACK_API_KEY = process.env.FILESTACK_API_KEY;
 const FILESTACK_APP_SECRET = process.env.FILESTACK_APP_SECRET;
 if (!FILESTACK_API_KEY || !FILESTACK_APP_SECRET) {
   console.error('Konfigurasi Filestack belum lengkap. Isi FILESTACK_API_KEY dan FILESTACK_APP_SECRET.');
-  process.exit(1);
+  throw new Error('Konfigurasi Filestack belum lengkap.');
 }
 
 const username = process.env.ADMIN_USERNAME;
@@ -30,7 +24,7 @@ const password = process.env.ADMIN_PASSWORD;
 const secret = process.env.SESSION_SECRET;
 if (!username || !password || password.length < 12 || !secret || secret.length < 32) {
   console.error('Konfigurasi belum aman. Isi ADMIN_USERNAME, ADMIN_PASSWORD (minimal 12 karakter), dan SESSION_SECRET (minimal 32 karakter).');
-  process.exit(1);
+  throw new Error('Konfigurasi administrator atau SESSION_SECRET belum valid.');
 }
 
 const allowedFields = [
@@ -232,6 +226,11 @@ const publicRow = row => ({
 });
 
 async function initializeDatabase() {
+  if (!databaseUrl || !databaseToken) throw new Error('TURSO_DATABASE_URL dan TURSO_AUTH_TOKEN wajib diisi.');
+  if (!db) {
+    const { createClient } = await import('@libsql/client/web');
+    db = createClient({ url: databaseUrl, authToken: databaseToken });
+  }
   await db.batch([
     'CREATE TABLE IF NOT EXISTS site_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT NOT NULL)',
     'CREATE TABLE IF NOT EXISTS submissions (id TEXT PRIMARY KEY, author TEXT NOT NULL, email TEXT NOT NULL, identity TEXT DEFAULT \'\', title TEXT NOT NULL, field TEXT NOT NULL, abstract TEXT NOT NULL, file_name TEXT NOT NULL, stored_name TEXT NOT NULL, file_type TEXT NOT NULL, file_size INTEGER NOT NULL, status TEXT NOT NULL DEFAULT \'Masuk\', editor_note TEXT DEFAULT \'\', created_at TEXT NOT NULL, published_at TEXT DEFAULT \'\')',
@@ -362,12 +361,6 @@ app.delete('/api/submissions/:id', auth, asyncRoute(async (req, res) => {
   res.json({ ok: true });
 }));
 
-app.use(express.static(ROOT, {
-  index: 'index.html',
-  dotfiles: 'deny',
-  setHeaders: (res, file) => { if (file.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache'); }
-}));
-
 app.use((error, req, res, next) => {
   console.error(error);
   const message = error instanceof multer.MulterError
@@ -376,9 +369,4 @@ app.use((error, req, res, next) => {
   res.status(400).json({ error: message });
 });
 
-initializeDatabase()
-  .then(() => app.listen(PORT, HOST, () => console.log('INFORMASI PIDANA berjalan di http://' + HOST + ':' + PORT)))
-  .catch(error => {
-    console.error('Gagal menginisialisasi database Turso:', error);
-    process.exit(1);
-  });
+module.exports = { app, initializeDatabase };

@@ -4,7 +4,10 @@
   "private": true,
   "description": "Backend INFORMASI PIDANA dengan database Turso dan panel redaksi terautentikasi",
   "scripts": {
-    "start": "node server.js"
+    "start": "node local.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev --remote"
   },
   "engines": {
     "node": ">=20"
@@ -15,5 +18,8 @@
     "express": "^4.21.2",
     "helmet": "^8.0.0",
     "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
   }
 }
