@@ -1,6 +1,5 @@
 require('dotenv').config();
 const express = require('express');
-const path = require('node:path');
 const { app, initializeDatabase } = require('./server.js');
 
 app.use(express.static(__dirname, {
