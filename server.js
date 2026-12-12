@@ -16,7 +16,7 @@ const FILESTACK_API_KEY = process.env.FILESTACK_API_KEY;
 const FILESTACK_APP_SECRET = process.env.FILESTACK_APP_SECRET;
 if (!FILESTACK_API_KEY || !FILESTACK_APP_SECRET) {
   console.error('Konfigurasi Filestack belum lengkap. Isi FILESTACK_API_KEY dan FILESTACK_APP_SECRET.');
-  process.exit(1);
+  throw new Error('Konfigurasi Filestack belum lengkap.');
 }
 
 const username = process.env.ADMIN_USERNAME;
@@ -24,7 +24,7 @@ const password = process.env.ADMIN_PASSWORD;
 const secret = process.env.SESSION_SECRET;
 if (!username || !password || password.length < 12 || !secret || secret.length < 32) {
   console.error('Konfigurasi belum aman. Isi ADMIN_USERNAME, ADMIN_PASSWORD (minimal 12 karakter), dan SESSION_SECRET (minimal 32 karakter).');
-  process.exit(1);
+  throw new Error('Konfigurasi administrator atau SESSION_SECRET belum valid.');
 }
 
 const allowedFields = [
