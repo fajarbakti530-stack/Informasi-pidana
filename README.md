@@ -34,7 +34,9 @@ INFORMASI PIDANA merupakan platform digital untuk menyediakan informasi, literat
 - `admin.html` — panel administrator dan redaksi.
 - `server.js` — server dan API aplikasi.
 - `package.json` — konfigurasi proyek dan dependensi.
-- `render.yaml` — konfigurasi deployment Render.
+- `wrangler.jsonc` — konfigurasi deployment Cloudflare Workers.
+- `worker.mjs` — entry point Cloudflare Workers.
+- `local.js` — entry point untuk menjalankan aplikasi secara lokal.
 - `.env.example` — contoh variabel lingkungan.
 
 ## Menjalankan Aplikasi Secara Lokal
@@ -58,14 +60,14 @@ Aplikasi akan membuat tabel `site_settings` dan `submissions` secara otomatis pa
 - Berkas naskah dikirim ke Filestack; database hanya menyimpan handle, nama, tipe, dan ukuran berkas.
 - Logo, favicon, ikon, gambar bidang, video logo, dan video banner diunggah ke Filestack melalui endpoint admin yang memerlukan sesi login.
 - Pengaturan desain visual disimpan sebagai JSON ringkas pada tabel `site_settings`, berisi URL aset Filestack, bukan data Base64.
-- Server membuat policy dan signature HMAC-SHA256 untuk unggah, baca, dan hapus. App Secret tidak pernah dikirim ke browser.
+- Server membuat policy dan signature HMAC-SHA256 untuk unggah, baca, dan hapus. App Secret tidak pernah dikirim ke browser. Untuk Cloudflare Workers, klien Turso diimpor melalui entry point web yang kompatibel dengan runtime Workers.
 - Simpan salinan ekspor desain secara berkala.
 
-## Deployment
+## Deployment Cloudflare Workers
 
-Aplikasi disiapkan untuk Render Free tanpa persistent disk. Render Free dapat menghentikan layanan setelah 15 menit tidak aktif dan filesystem-nya bersifat sementara; karena itu database menggunakan Turso dan seluruh berkas menggunakan Filestack. Paket gratis cocok untuk pengembangan/uji coba, bukan jaminan layanan produksi.
+Aplikasi menggunakan Cloudflare Workers untuk menjalankan API dan menyajikan halaman statis dari folder `public/`. Build command dapat dikosongkan; deploy command menggunakan `npx wrangler deploy`. Turso tetap menjadi database jarak jauh dan Filestack tetap menjadi penyimpanan berkas/media. Jangan membuat database baru.
 
-Tambahkan variabel berikut pada Environment Render:
+Tambahkan variabel berikut pada Settings → Variables and Secrets Worker:
 - `TURSO_DATABASE_URL`
 - `TURSO_AUTH_TOKEN`
 - `ADMIN_USERNAME`
