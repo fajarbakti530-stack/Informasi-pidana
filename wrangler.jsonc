@@ -2,11 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "informasi-pidana",
   "main": "worker.mjs",
-  "compatibility_date": "2025-11-01",
-  "compatibility_flags": [
-    "nodejs_compat",
-    "nodejs_compat_populate_process_env"
-  ],
+  "compatibility_date": "2026-12-13",
   "workers_dev": true,
   "assets": {
     "directory": "./public",
